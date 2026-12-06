@@ -32,15 +32,26 @@ The in-app **Settings → Reset world** button (backed by `POST /api/game/simula
 
 ## What's in the city
 
-- **26 accounts** — the player courier plus city agencies, small businesses, hustlers and
-  conspiracy theorists.
-- **~250 posts**, dense multi-person reply threads, 11 polls and 14 trends.
+- **41 accounts** — the player courier plus city agencies, small businesses, hustlers,
+  conspiracy theorists and a lot of ordinary residents.
+- **~340 posts**, dense multi-person reply threads, polls and 14 trends.
 - **Seven storylines**: `#SubGate`, `#RaccoonTrial`, `#MidnightBerry`, `#BellBridge`,
   the Fire-vs-PD rivalry, `#TaxiWars` and `#SaveOldPier`.
 - **Live rooms** (City Council, HOA, Signal 09, Dock 14, the Raccoon Trial) with scripted chatter.
-- **Events** tab: 12 civic happenings with RSVP.
 - **City Hall** tab in Explore: a satirical budget, approval meter and open case files.
 - **Zed**, the rule-based city assistant, plus Prime, DMs, bookmarks, search and themes.
+
+## Chinese version
+
+The whole interface and every seeded string is translated. `/zh-cn` serves the Chinese
+locale (English stays at `/`), and the language switch sits in the left sidebar, the mobile
+header and the browser-chrome bar.
+
+- `src/lib/i18n/ui-zh.ts` — interface copy, keyed by the English source string.
+- `src/lib/i18n/content-zh.ts` — seeded content (posts, replies, DMs, bios, trends, City Hall,
+  live rooms), keyed by the English source string.
+- `scripts/i18n-extract.ts` dumps every seeded string to `.i18n/content-en.json`; the hand
+  translations live in `.i18n/zh/*.json`.
 
 ## Notes
 

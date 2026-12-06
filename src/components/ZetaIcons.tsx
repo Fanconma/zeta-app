@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useI18n } from "@/lib/i18n/provider";
 import {
   Radio,
   Newspaper,
@@ -57,6 +58,7 @@ export function VerifiedBadge({
   type: VerifiedType;
   size?: "sm" | "md";
 }) {
+  const { t } = useI18n();
   if (type === "none") return null;
   const dim = size === "md" ? "w-[19px] h-[19px]" : "w-[16px] h-[16px]";
 
@@ -64,8 +66,8 @@ export function VerifiedBadge({
     return (
       <span
         className="inline-flex items-center justify-center shrink-0"
-        title="Official Organization"
-        aria-label="Official verified account"
+        title={t("Official Organization")}
+        aria-label={t("Official verified account")}
       >
         <svg viewBox="0 0 22 22" className={dim} fill="none">
           <rect x="2" y="2" width="18" height="18" rx="5" fill="var(--z-gold)" />
@@ -84,8 +86,8 @@ export function VerifiedBadge({
   return (
     <span
       className="inline-flex items-center justify-center shrink-0"
-      title="Zeta Verified"
-      aria-label="Verified account"
+      title={t("Zeta Verified")}
+      aria-label={t("Verified account")}
     >
       <svg viewBox="0 0 22 22" className={dim} fill="none">
         <path

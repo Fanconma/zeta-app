@@ -13,6 +13,7 @@ import {
 import type { NotificationView, PublicUser } from "@/lib/types";
 import { formatRelativeTime } from "@/lib/format";
 import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
+import { useI18n } from "@/lib/i18n/provider";
 
 export function NotificationsView({
   notifications,
@@ -37,6 +38,7 @@ export function NotificationsView({
   onFollowToggle: (handle: string) => void;
   onRequireAuth: () => void;
 }) {
+  const { t, tc } = useI18n();
   const hasUnread = notifications.some((n) => !n.isRead);
 
   return (
@@ -46,7 +48,7 @@ export function NotificationsView({
         style={{ backgroundColor: "var(--z-bg-translucent)" }}
       >
         <div className="px-4 h-[53px] flex items-center justify-between">
-          <h1 className="text-[19px] font-bold tracking-tight">Notifications</h1>
+          <h1 className="text-[19px] font-bold tracking-tight">{t("Notifications")}</h1>
           {currentUser && hasUnread && (
             <button
               type="button"
@@ -54,15 +56,15 @@ export function NotificationsView({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] transition cursor-pointer"
             >
               <CheckCheck className="w-3.5 h-3.5" />
-              Mark all read
+              {t("Mark all read")}
             </button>
           )}
         </div>
         <div className="flex">
           {(
             [
-              { id: "all", label: "All" },
-              { id: "mentions", label: "Mentions" },
+              { id: "all", label: t("All") },
+              { id: "mentions", label: t("Mentions") },
             ] as const
           ).map((t) => {
             const active = filter === t.id;
@@ -93,16 +95,16 @@ export function NotificationsView({
 
       {!currentUser ? (
         <div className="py-16 px-8 text-center">
-          <p className="text-xl font-bold">Stay in the loop</p>
+          <p className="text-xl font-bold">{t("Stay in the loop")}</p>
           <p className="text-sm text-[var(--z-text-muted)] mt-1">
-            Sign in to view your likes, reposts, mentions, and new followers.
+            {t("Sign in to view your likes, reposts, mentions, and new followers.")}
           </p>
           <button
             type="button"
             onClick={onRequireAuth}
             className="mt-4 px-5 py-2 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-sm cursor-pointer"
           >
-            Sign in
+            {t("Sign in")}
           </button>
         </div>
       ) : loading ? (
@@ -111,11 +113,11 @@ export function NotificationsView({
         </div>
       ) : notifications.length === 0 ? (
         <div className="py-16 px-8 text-center">
-          <p className="text-xl font-bold">Nothing to see here — yet</p>
+          <p className="text-xl font-bold">{t("Nothing to see here — yet")}</p>
           <p className="text-sm text-[var(--z-text-muted)] mt-1">
             {filter === "mentions"
-              ? "When citizens mention or reply to you, it will appear right here."
-              : "Likes, reposts, replies, and follows will show up here."}
+              ? t("When citizens mention or reply to you, it will appear right here.")
+              : t("Likes, reposts, replies, and follows will show up here.")}
           </p>
         </div>
       ) : (
@@ -177,7 +179,7 @@ export function NotificationsView({
                               : "bg-[var(--z-inverse-bg)] text-[var(--z-inverse-text)]"
                           }`}
                         >
-                          {n.actor.isFollowing ? "Following" : "Follow back"}
+                          {n.actor.isFollowing ? t("Following") : t("Follow back")}
                         </button>
                       )}
                     </div>
@@ -195,12 +197,12 @@ export function NotificationsView({
                       <VerifiedBadge type={n.actor.verifiedType} />
                     </button>{" "}
                     <span className="text-[var(--z-text-muted)]">
-                      {meta.verb}
+                      {t(meta.verb)}
                     </span>
                   </p>
                   {n.post && (
                     <p className="mt-1.5 text-[14px] text-[var(--z-text-muted)] line-clamp-2 leading-snug">
-                      {n.post.content}
+                      {tc(n.post.content)}
                     </p>
                   )}
                 </div>

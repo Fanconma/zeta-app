@@ -17,6 +17,7 @@ import type {
 } from "@/lib/types";
 import { formatFullTimestamp, formatRelativeTime } from "@/lib/format";
 import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
+import { useI18n } from "@/lib/i18n/provider";
 
 interface PartnerInfo {
   id: number;
@@ -53,6 +54,7 @@ export function MessagesView({
   onSelectUserProfile: (handle: string) => void;
   onRequireAuth: () => void;
 }) {
+  const { t, tc } = useI18n();
   const [draft, setDraft] = useState("");
   const [filterText, setFilterText] = useState("");
   const [sending, setSending] = useState(false);
@@ -70,16 +72,16 @@ export function MessagesView({
         <div className="w-14 h-14 rounded-full bg-[var(--z-accent-soft)] text-[var(--z-accent)] flex items-center justify-center mb-4">
           <Lock className="w-7 h-7" />
         </div>
-        <h1 className="text-2xl font-extrabold">Welcome to your inbox</h1>
+        <h1 className="text-2xl font-extrabold">{t("Welcome to your inbox")}</h1>
         <p className="text-sm text-[var(--z-text-muted)] mt-2 max-w-sm">
-          Drop a line, share posts and more with private conversations between you and others on Zeta.
+          {t("Drop a line, share posts and more with private conversations between you and others on Zeta.")}
         </p>
         <button
           type="button"
           onClick={onRequireAuth}
           className="mt-5 px-6 py-2.5 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-sm cursor-pointer"
         >
-          Sign in
+          {t("Sign in")}
         </button>
       </div>
     );
@@ -117,12 +119,12 @@ export function MessagesView({
         } flex-col w-full lg:w-[340px] shrink-0 border-r border-[var(--z-border)] h-full`}
       >
         <div className="px-4 h-[53px] flex items-center justify-between border-b border-[var(--z-border)] shrink-0">
-          <h1 className="text-[19px] font-bold tracking-tight">Messages</h1>
+          <h1 className="text-[19px] font-bold tracking-tight">{t("Messages")}</h1>
           <button
             type="button"
             onClick={() => setShowNewPicker(true)}
-            title="New message"
-            aria-label="New message"
+            title={t("New message")}
+            aria-label={t("New message")}
             className="w-9 h-9 -mr-1.5 rounded-full flex items-center justify-center hover:bg-[var(--z-hover-strong)] text-[var(--z-text)] transition cursor-pointer"
           >
             <MailPlus className="w-[19px] h-[19px]" />
@@ -136,7 +138,7 @@ export function MessagesView({
               type="text"
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              placeholder="Search Direct Messages"
+              placeholder={t("Search Direct Messages")}
               className="w-full h-9 pl-9 pr-3 rounded-full bg-[var(--z-surface)] border border-transparent focus:border-[var(--z-accent)] text-[13px] outline-none transition"
             />
           </div>
@@ -149,16 +151,16 @@ export function MessagesView({
             </div>
           ) : filteredConvs.length === 0 ? (
             <div className="p-8 text-center">
-              <p className="font-bold text-[16px]">No conversations yet</p>
+              <p className="font-bold text-[16px]">{t("No conversations yet")}</p>
               <p className="text-[13px] text-[var(--z-text-muted)] mt-1">
-                Start a private chat with any citizen in Galrton.
+                {t("Start a private chat with any citizen in Galrton.")}
               </p>
               <button
                 type="button"
                 onClick={() => setShowNewPicker(true)}
                 className="mt-4 px-4 py-2 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-sm cursor-pointer"
               >
-                Write a message
+                {t("Write a message")}
               </button>
             </div>
           ) : (
@@ -203,8 +205,8 @@ export function MessagesView({
                             : "text-[var(--z-text-muted)]"
                         }`}
                       >
-                        {c.lastMessage.senderId === currentUser.id ? "You: " : ""}
-                        {c.lastMessage.content}
+                        {c.lastMessage.senderId === currentUser.id ? t("You: ") : ""}
+                        {tc(c.lastMessage.content)}
                       </p>
                       {c.unreadCount > 0 && (
                         <span className="w-2.5 h-2.5 rounded-full bg-[var(--z-accent)] shrink-0" />
@@ -227,18 +229,17 @@ export function MessagesView({
         {!activePartner ? (
           <div className="flex-1 flex flex-col items-center justify-center p-10 text-center">
             <h2 className="text-[26px] font-extrabold tracking-tight">
-              Select a message
+              {t("Select a message")}
             </h2>
             <p className="text-[14px] text-[var(--z-text-muted)] mt-1.5 max-w-xs">
-              Choose from your existing conversations, or drop a new line to
-              anyone in Galrton.
+              {t("Choose from your existing conversations, or drop a new line to anyone in Galrton.")}
             </p>
             <button
               type="button"
               onClick={() => setShowNewPicker(true)}
               className="mt-5 px-6 py-2.5 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-[14px] hover:bg-[var(--z-accent-hover)] transition cursor-pointer"
             >
-              New message
+              {t("New message")}
             </button>
           </div>
         ) : (
@@ -250,7 +251,7 @@ export function MessagesView({
                   type="button"
                   onClick={() => onSelectPartner(null)}
                   className="lg:hidden w-9 h-9 -ml-2 rounded-full flex items-center justify-center hover:bg-[var(--z-hover-strong)] cursor-pointer"
-                  aria-label="Back to conversations"
+                  aria-label={t("Back to conversations")}
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>
@@ -310,7 +311,7 @@ export function MessagesView({
                 </div>
                 {activePartner.bio && (
                   <p className="text-[13px] text-[var(--z-text-muted)] mt-2 max-w-sm mx-auto leading-snug">
-                    {activePartner.bio}
+                    {tc(activePartner.bio)}
                   </p>
                 )}
               </div>
@@ -337,7 +338,7 @@ export function MessagesView({
                             : "rounded-2xl rounded-bl-sm bg-[var(--z-surface-elevated)] text-[var(--z-text)]"
                         }`}
                       >
-                        {msg.content}
+                        {tc(msg.content)}
                       </div>
                       <span className="text-[11px] text-[var(--z-text-muted)] mt-1 px-1 tabular-nums">
                         {formatRelativeTime(msg.createdAt)}
@@ -370,14 +371,14 @@ export function MessagesView({
                   type="text"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Start a new message"
+                  placeholder={t("Start a new message")}
                   maxLength={1000}
                   className="flex-1 bg-transparent text-[14.5px] text-[var(--z-text)] placeholder:text-[var(--z-text-muted)] outline-none py-1.5"
                 />
                 <button
                   type="submit"
                   disabled={!draft.trim() || sending}
-                  aria-label="Send message"
+                  aria-label={t("Send message")}
                   className="w-8 h-8 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] flex items-center justify-center disabled:opacity-40 hover:bg-[var(--z-accent-hover)] transition cursor-pointer shrink-0"
                 >
                   <Send className="w-4 h-4" />
@@ -400,7 +401,7 @@ export function MessagesView({
             style={{ boxShadow: "var(--z-shadow)" }}
           >
             <div className="px-4 h-12 flex items-center justify-between border-b border-[var(--z-border)]">
-              <h3 className="font-bold text-[16px]">New message</h3>
+              <h3 className="font-bold text-[16px]">{t("New message")}</h3>
               <button
                 type="button"
                 onClick={() => setShowNewPicker(false)}

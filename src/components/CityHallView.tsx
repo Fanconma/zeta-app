@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Landmark, FileWarning, ThumbsUp, ThumbsDown, ExternalLink } from "lucide-react";
+import { useI18n } from "@/lib/i18n/provider";
 
 type Line = {
   label: string;
@@ -127,6 +128,7 @@ const TONE_BG: Record<string, string> = {
 };
 
 export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string) => void }) {
+  const { t } = useI18n();
   return (
     <div className="pb-14">
       {/* Hero */}
@@ -136,28 +138,27 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
           <div className="flex items-center gap-2 text-[var(--z-accent)]">
             <Landmark className="w-4 h-4" />
             <span className="text-[10px] font-black tracking-[0.16em] uppercase">
-              City Hall · Fiscal Year 2026
+              {t("City Hall · Fiscal Year 2026")}
             </span>
           </div>
           <h2 className="mt-2 text-[22px] font-black tracking-tight text-[#effffb]">
-            Where your tax dollars went
+            {t("Where your tax dollars went")}
           </h2>
           <p className="mt-1 text-[13px] text-[#a8c6c2] leading-snug">
-            Total budget: $184M. Audited: no. Reviewed by: the Mayor&apos;s nephew, who is also the
-            treasurer, and also real.
+            {t("Total budget: $184M. Audited: no. Reviewed by: the Mayor's nephew, who is also the treasurer, and also real.")}
           </p>
           <div className="mt-3 flex gap-4 text-[12px] text-[#8fb3ae]">
             <span>
               <span className="block text-[17px] font-bold text-[#eafffb]">$3,910</span>
-              per resident
+              {t("per resident")}
             </span>
             <span>
-              <span className="block text-[17px] font-bold text-[#eafffb]">0.4 mi</span>
-              of crosswalk added
+              <span className="block text-[17px] font-bold text-[#eafffb]">{t("0.4 mi")}</span>
+              {t("of crosswalk added")}
             </span>
             <span>
               <span className="block text-[17px] font-bold text-[#eafffb]">1</span>
-              submarine (denied)
+              {t("submarine (denied)")}
             </span>
           </div>
         </div>
@@ -167,7 +168,7 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
       <div className="mx-4 mt-3 rounded-2xl border border-[var(--z-border)] bg-[var(--z-surface)] p-4">
         <div className="flex items-center justify-between">
           <span className="text-[13px] font-bold text-[var(--z-text-muted)] uppercase tracking-wider">
-            Mayoral approval
+            {t("Mayoral approval")}
           </span>
           <span className="text-[13px] font-bold text-[var(--z-text-muted)]">42%</span>
         </div>
@@ -176,20 +177,20 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
         </div>
         <div className="mt-2 flex items-center gap-4 text-[12px] text-[var(--z-text-muted)]">
           <span className="flex items-center gap-1">
-            <ThumbsUp className="w-3.5 h-3.5 text-[var(--z-accent)]" /> 42% approve
+            <ThumbsUp className="w-3.5 h-3.5 text-[var(--z-accent)]" /> {t("42% approve")}
           </span>
           <span className="flex items-center gap-1">
-            <ThumbsDown className="w-3.5 h-3.5 text-[var(--z-danger)]" /> 51% have questions
+            <ThumbsDown className="w-3.5 h-3.5 text-[var(--z-danger)]" /> {t("51% have questions")}
           </span>
-          <span>7% own a T-shirt</span>
+          <span>{t("7% own a T-shirt")}</span>
         </div>
       </div>
 
       {/* Budget lines */}
       <div className="px-4 pt-5">
-        <h3 className="text-[16px] font-extrabold tracking-tight">Allocations</h3>
+        <h3 className="text-[16px] font-extrabold tracking-tight">{t("Allocations")}</h3>
         <p className="text-[12px] text-[var(--z-text-muted)] mt-0.5">
-          Percentages are relative to the police department, because everything is.
+          {t("Percentages are relative to the police department, because everything is.")}
         </p>
       </div>
       <div className="mt-2">
@@ -199,7 +200,7 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
             className="px-4 py-3 border-b border-[var(--z-border)] hover:bg-[var(--z-hover)] transition"
           >
             <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[14px] font-bold">{line.label}</span>
+              <span className="text-[14px] font-bold">{t(line.label)}</span>
               <span className="text-[14px] font-mono font-bold tabular-nums">{line.amount}</span>
             </div>
             <div className="mt-2 h-1.5 rounded-full bg-[var(--z-hover-strong)] overflow-hidden">
@@ -209,13 +210,12 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
               />
             </div>
             <p className="mt-1.5 text-[12.5px] text-[var(--z-text-muted)] leading-snug">
-              {line.note}
+              {t(line.note)}
             </p>
           </div>
         ))}
         <div className="px-4 py-3 text-[12px] text-[var(--z-text-muted)]">
-          Refunds: <span className="font-mono font-bold text-[var(--z-text)]">$0</span> — your
-          request has been reviewed and found to be a vision.
+          {t("Refunds: $0 — your request has been reviewed and found to be a vision.")}
         </div>
       </div>
 
@@ -223,7 +223,7 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
       <div className="px-4 pt-5">
         <h3 className="text-[16px] font-extrabold tracking-tight flex items-center gap-2">
           <FileWarning className="w-4 h-4 text-[var(--z-gold)]" />
-          Open case files
+          {t("Open case files")}
         </h3>
       </div>
       <div className="mt-2 space-y-2 px-4">
@@ -235,12 +235,12 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
             <div className="flex items-center justify-between gap-2">
               <span className="text-[12px] font-bold text-[var(--z-accent)]">{c.tag}</span>
               <span className="px-2 py-0.5 rounded-full bg-[var(--z-gold)]/12 text-[var(--z-gold)] text-[10px] font-bold whitespace-nowrap">
-                {c.status}
+                {t(c.status)}
               </span>
             </div>
-            <div className="mt-1 text-[14px] font-bold">{c.title}</div>
+            <div className="mt-1 text-[14px] font-bold">{t(c.title)}</div>
             <p className="mt-0.5 text-[12.5px] text-[var(--z-text-muted)] leading-snug">
-              {c.detail}
+              {t(c.detail)}
             </p>
           </div>
         ))}
@@ -248,7 +248,7 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
 
       {/* Officials */}
       <div className="px-4 pt-5">
-        <h3 className="text-[16px] font-extrabold tracking-tight">Who runs Galrton</h3>
+        <h3 className="text-[16px] font-extrabold tracking-tight">{t("Who runs Galrton")}</h3>
       </div>
       <div className="mt-2 divide-y divide-[var(--z-border)] border-y border-[var(--z-border)]">
         {OFFICIALS.map((o) => (
@@ -261,7 +261,7 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
             <span className="min-w-0">
               <span className="block text-[14px] font-bold truncate">{o.name}</span>
               <span className="block text-[12px] text-[var(--z-text-muted)] truncate">
-                {o.role}
+                {t(o.role)}
               </span>
             </span>
             <span className="flex items-center gap-1 text-[12px] text-[var(--z-text-muted)] shrink-0">
@@ -273,7 +273,7 @@ export function CityHallView({ onSelectUser }: { onSelectUser?: (handle: string)
       </div>
 
       <p className="px-4 pt-5 pb-2 text-center text-[12px] text-[var(--z-text-muted)]">
-        Budget figures are illustrative, satirical, and — per the City Attorney — a vision.
+        {t("Budget figures are illustrative, satirical, and — per the City Attorney — a vision.")}
       </p>
     </div>
   );

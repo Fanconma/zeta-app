@@ -61,6 +61,21 @@ const USERS: U[] = [
   ["sister_mary", "Sister Mary", "Trinity Chapel. I pray for Galrton daily. Mostly about the parking tickets, the potholes, and Linda's Ring cameras. God is patient. I am not.", "Trinity Chapel, Galrton", "", null, "#F8FAFC", null, "none", 980],
   ["repo_ron", "Ron Delaney", "Licensed repo man & bail bondsman. I will find your car, your couch, and your cousin. Discreet, fast, and I always knock first (legally required).", "Eastside, Galrton", "", null, "#57534E", null, "none", 430],
   ["harbor_watch", "Galrton Harbor Authority", "Official harbor operations. The docks are safe, the fog is natural, and the $18M submarine was never here. Please stop asking about the submarine.", "Dock 14, Galrton", "galrtonharbor.gov", null, "#0284C7", "/images/post-skyline.png", "gold", 1180],
+  ["dana_nurse", "Dana Whitfield", "Night-shift nurse at St. Jude's, mother of three, running on cold brew and spite. If you say 'at least you get to sit down' I will find you.", "Eastside, Galrton", "", null, "#22D3EE", null, "none", 720],
+  ["maya_grad", "Maya Chen", "Comparative literature PhD student. Barista at Copper Kettle. My thesis is 'Galrton: A City That Argues With Itself.' Chapter 4 is just the comment section.", "Lower Market, Galrton", "maya-writes.net", null, "#C084FC", null, "none", 430],
+  ["theo_bike", "Theo Alvarez", "Bike mechanic on 4th. Also a courier, so yes, I am your competition, Sam. My chain has never snapped in a pothole because I fix my own bike. Imagine that.", "Eastside, Galrton", "", null, "#34D399", null, "none", 380],
+  ["nan_cats", "Nan Prescott", "Retired 4th-grade teacher, 71 years old. I feed fourteen cats and one raccoon who thinks he's a cat. Linda from the HOA has opinions. Linda can call the sheriff.", "Oakwood Estates, Galrton", "", null, "#FBBF24", null, "none", 560],
+  ["gabe_cuts", "Gabe Russo", "Barber on Mercer St. for 31 years. I cut the Mayor's hair, the cops' hair, and Gerald's lawyer's hair. I hear everything and repeat most of it.", "Midtown, Galrton", "", null, "#FB7185", null, "none", 640],
+  ["bea_books", "Bea Osei", "Librarian. I drive the bookmobile because the Eastside branch got turned into a parking garage. Twelve kids came to story hour today. Twelve is a crowd, apparently.", "Eastside, Galrton", "", null, "#A3E635", null, "none", 470],
+  ["wes_wrench", "Wes Tucker", "Auto mechanic. Ninety percent of my business is Dunmore Ave suspension damage. The other ten percent is Brad's Lambo, which is a 2006 Corolla.", "Dunmore Ave, Galrton", "tuckersgarage.biz", null, "#F97316", null, "none", 390],
+  ["kira_organizer", "Kira Nwosu", "Community organizer. #SaveOldPier. I own four clipboards and a megaphone. We meet Thursdays at the pier. Bring a chair and a grievance.", "Harbor District, Galrton", "saveoldpier.org", null, "#2DD4BF", null, "none", 300],
+  ["ben_stayhome", "Ben Ortiz", "Stay-at-home dad of three. I know every school pickup line, every coupon in Galrton, and exactly which Cluck & Go has a working ice cream machine (none).", "Riverbend, Galrton", "", null, "#60A5FA", null, "none", 520],
+  ["zoe_high", "Zoe Park", "16. Junior at Galrton Prep. I post memes about the G-Line because the G-Line is a meme. My mom thinks Zeta is the school portal.", "Riverbend, Galrton", "", null, "#E879F9", null, "none", 210],
+  ["dev_nights", "Devon Pike", "Night stocker at the Harbor warehouse. Poet by daylight, which is technically when I sleep. My first chapbook is called 'Fog, Unpaid.'", "Harbor District, Galrton", "", null, "#818CF8", null, "none", 340],
+  ["june_yoga", "June Haddad", "Yoga teacher, $12 classes at the community center. No apps, no subscriptions, no whispering to tap water. Just mats and a fan that only works on high.", "Riverbend, Galrton", "", null, "#F472B6", null, "none", 280],
+  ["tasha_braids", "Tasha Brooks", "I braid hair in my kitchen. Six-week waitlist. Cash, card, or two dozen of Nina's cardamom knots. Do not bring Brad. Brad knows what he did.", "Eastside, Galrton", "", null, "#F59E0B", null, "none", 450],
+  ["ollie_paws", "Ollie Grant", "Dog walker. Eleven dogs, four neighborhoods, one incredibly suspicious raccoon. I know every dog's name and exactly none of the owners'.", "Lower Market, Galrton", "", null, "#4ADE80", null, "none", 260],
+  ["sal_bodega", "Sal Habib", "Bodega on 9th & Mercer. Open 6am to 2am. I sell everything, including advice, but the advice costs extra. The cat is not for sale. The cat is the manager.", "Midtown, Galrton", "", null, "#FCA5A5", null, "none", 610],
 ];
 
 export async function seedDatabase(forceReset = false): Promise<void> {
@@ -978,6 +993,180 @@ export async function seedDatabase(forceReset = false): Promise<void> {
   await P("galrton_fire", "We responded to a report of 'a submarine in the fog.' It was a submarine in the fog. We cannot comment further.", 220, 8400, { parent: harborPost5 });
   await P("taxi_tony", "I have driven in fog for 22 years. The fog is natural.", 218, 7200, { parent: harborPost5 });
 
+  // ---- Ordinary Galrton: the people who actually live here ----
+  const danaShift = await P(
+    "dana_nurse",
+    "Twelve hours in the ER. Saw a man who Super Glued his hand to a meatball sub, a kid who ate a whole Midnight Berry, and Brad. Brad was there for a 'fundraising injury.'",
+    6, 18400
+  );
+  const mayaThesis = await P(
+    "maya_grad",
+    "My advisor asked how the thesis was going. I said I'm doing fieldwork. I was on the G-Line platform. For 40 minutes. Because the G-Line was late. That's not fieldwork, that's a hostage situation.",
+    12, 9600
+  );
+  const theoRepair = await P(
+    "theo_bike",
+    "Fixed six wheels this week. Five from the Dunmore crater, one from a guy who tried to ride through the crater on purpose to 'test the city.' City tested him back.",
+    19, 7300
+  );
+  const nanFeed = await P(
+    "nan_cats",
+    "Fed the cats at 6. Gerald showed up at 6:10, ate a whole can of tuna, and left like he pays rent. He does not pay rent. Linda says I'm 'enabling.' Linda has fourteen Ring cameras, I have fourteen cats. We are not the same.",
+    25, 26400
+  );
+  const gabeChair = await P(
+    "gabe_cuts",
+    "Barber shop rule: whatever you say in the chair stays in the chair. Except the mayor's haircut. The mayor brings his own scissors and clips coupons while I cut. He has never once paid full price. He tipped me in a $45 T-shirt.",
+    33, 12800
+  );
+  const beaBooks = await P(
+    "bea_books",
+    "The bookmobile broke down on Mercer again. Council says libraries are 'not a core service.' Twelve kids waited in the rain for story hour anyway. Council says kids are 'not a core service' either. I'm starting to see a pattern.",
+    41, 14200
+  );
+  const wesEstimate = await P(
+    "wes_wrench",
+    "Customer: 'How much to fix the suspension?' Me: 'Where do you drive?' Customer: 'Dunmore.' Me: 'I'll get the good parts and a priest.'",
+    48, 8800
+  );
+  const kiraClipboard = await P(
+    "kira_organizer",
+    "Petition update: 4,100 signatures to save the Old Pier. The developer's lawyer called it 'a vision problem.' I called it a hearing. Thursday, 7 PM, pier gate. Bring a chair. Bring your neighbors. Leave the $3,800 loft brochure at home.",
+    55, 11200
+  );
+  const benPickup = await P(
+    "ben_stayhome",
+    "School pickup math: three kids, one bike trailer, nine minutes, one crossing guard who knows my name, and zero working crosswalk signals. The city calls it 'a walkable neighborhood.' I call it a gladiator arena with backpacks.",
+    63, 6900
+  );
+  const zoeMeme = await P(
+    "zoe_high",
+    "my mom said the G-Line delay is a 'character building exercise' so I asked her when the last time she took the G-Line was and she said 2009. 2009!!",
+    70, 21800
+  );
+  const devPoem = await P(
+    "dev_nights",
+    "Wrote a poem on my break: 'the fog is not natural / the fog is a business expense / the fog is on the payroll.' Nine people liked it. Two of them were police accounts. I'm scared.",
+    78, 7400
+  );
+  const juneClass = await P(
+    "june_yoga",
+    "Six people in my 7 PM class tonight, which is four more than usual. Apparently 'yoga with the windows open' is now competing with 'vibrational water.' $12, mats included, fan works on high. Come stretch, Galrton.",
+    86, 6100
+  );
+  const tashaChair = await P(
+    "tasha_braids",
+    "Client just told me Brad tried to pay her in $GALR too. Listen. That man owes everyone in this city something. My waitlist is six weeks and Brad is not on it.",
+    94, 13600
+  );
+  const olliePups = await P(
+    "ollie_paws",
+    "Walked eleven dogs today. Gerald followed us the entire route and now the dogs think he's a senior dog. He is not a senior dog. He is a raccoon with a criminal record.",
+    102, 15400
+  );
+  const salCat = await P(
+    "sal_bodega",
+    "Closed at 2am. Caught a kid trying to steal a Gatorade. He said he was 'taking it for the community.' The cat stared at him until he put it back. The cat does not negotiate. The cat manages.",
+    110, 18200
+  );
+
+  // Threads for the ordinary timeline
+  await P("dana_nurse", "Update: the meatball man has been discharged. He is holding a coupon for Marco's. The Super Glue is white rum. Ok.", 4, 9200, { parent: danaShift });
+  await P("chef_marco", "Dana, that was one of mine. I will not be taking questions about the Super Glue.", 3, 7400, { parent: danaShift });
+  await P("dr_melendez", "Dana, you're on tonight too? I'll bring the cold brew. Do not tell administration.", 2, 6100, { parent: danaShift });
+
+  await P("kora_tech", "Maya, the G-Line platform is where I get my best ideas and my worst smells.", 10, 4800, { parent: mayaThesis });
+  await P("zoe_high", "my sister's thesis is on the G-Line too and she also calls it fieldwork. you are all the same person", 9, 8600, { parent: mayaThesis });
+  await P("nina_bakes", "Maya, your shift starts in 20 minutes. I can see you typing through the window.", 8, 5200, { parent: mayaThesis });
+
+  await P("wes_wrench", "Send them to me. I'll write the estimate in crayon so the city can understand it.", 17, 4300, { parent: theoRepair });
+  await P("gal_parking", "Reminder: the crater is a heritage landmark. Riding through it is technically adversarial to heritage.", 16, 11200, { parent: theoRepair });
+  await P("player_one", "Theo, I've lost three spokes to that crater and one entire lunch. You're right about the bikes.", 15, 3800, { parent: theoRepair });
+
+  await P("karen_hoa", "Nan, feeding strays is a violation of Oakwood Estates bylaws section 4, subsection 'anything Linda does not like.'", 22, 8900, { parent: nanFeed });
+  await P("sister_mary", "Nan, I'll bring bread for the cats on Sunday. Gerald has also been attending service. He sits in the back.", 21, 12400, { parent: nanFeed });
+  await P("harbor_watch", "The raccoon is not affiliated with the Harbor Authority. We have fourteen cats and zero raccoons on payroll.", 20, 7600, { parent: nanFeed });
+
+  await P("mayor_bell", "Gabe, I pay in exposure. Exposure is currency for a visionary.", 31, 9800, { parent: gabeChair });
+  await P("the_grater", "Sources confirm the Mayor's scissors are from a city-funded 'grooming initiative.'", 30, 10400, { parent: gabeChair });
+  await P("taxi_tony", "Gabe, I've been cutting my own hair since 2003. One bowl, one pair of scissors, one man at peace.", 29, 7200, { parent: gabeChair });
+
+  await P("sister_mary", "Bea, Trinity Chapel has a spare room for story hour. Come Sunday. We have chairs and an actual roof.", 39, 9200, { parent: beaBooks });
+  await P("prof_kim", "The library budget is down 40% while the fog art commission is up 1,200%. Someone should study this. Oh wait. I am.", 38, 8700, { parent: beaBooks });
+  await P("zoe_high", "My friends and I read in the bookmobile parking lot last week. Twelve kids is a crowd. We are a movement.", 37, 6400, { parent: beaBooks });
+
+  await P("brad_hustles", "Wes, my Lambo needs a full suspension. It's a 2006 Corolla but the receipt says Lambo, so.", 46, 7800, { parent: wesEstimate });
+  await P("player_one", "Wes fixed my rear wheel in 20 minutes and charged me $14. I would die for this man.", 45, 5200, { parent: wesEstimate });
+
+  await P("harbor_watch", "The Old Pier is not being sold. The Old Pier is being 'reimagined.' The fog agrees.", 53, 8800, { parent: kiraClipboard });
+  await P("kira_organizer", "Four hundred people showed up Thursday. Four hundred chairs. Zero fog complaints. We are not going anywhere.", 52, 9600, { parent: kiraClipboard });
+  await P("larry_voss", "I offered to buy the pier. They said no. I have never been so insulted, or so relieved.", 51, 7200, { parent: kiraClipboard });
+
+  await P("tasha_braids", "Ben, I'll braid your daughter's hair for free if you bring me one of those coupons you keep talking about.", 61, 6800, { parent: benPickup });
+  await P("gal_parking", "Mr. Ortiz, your bike trailer is not a registered vehicle. It is also not a violation. We are watching it though.", 60, 8900, { parent: benPickup });
+  await P("nina_bakes", "Ben, three kids and a bike trailer is a full contact sport. Coffee's on me Saturday.", 59, 5400, { parent: benPickup });
+
+  await P("metro_transit", "Zoe, the G-Line is not a meme. It is a service. A late service. A service with signals that are, in a poetic sense, thinking.", 68, 14200, { parent: zoeMeme });
+  await P("echo_zero", "Zoe, the G-Line delay is 38 Hz. Everything is 38 Hz. Welcome to the frequency, kid.", 67, 9200, { parent: zoeMeme });
+  await P("zoe_high", "ma'am this is a Wendy's", 66, 12400, { parent: zoeMeme });
+
+  await P("echo_zero", "Devon. The police accounts liked your poem because they monitor poetry. Do not rhyme anything about the harbor.", 76, 7900, { parent: devPoem });
+  await P("bea_books", "Devon, we have a poetry shelf. It is three books and a folding chair. You'd be a whole new section.", 75, 6100, { parent: devPoem });
+  await P("the_grater", "Devon Pike, poet. That is going in the paper. Nobody reads the paper, but it is going in.", 74, 5800, { parent: devPoem });
+
+  await P("luna_day", "June, your $12 class is cute. My $240 session aligns your chakras with the harbor. Different products, different markets, no competition. Namaste.", 84, 9800, { parent: juneClass });
+  await P("june_yoga", "Luna, you told a woman her aura was 'on the wrong side of the river.' She cried.", 83, 7600, { parent: juneClass });
+  await P("dana_nurse", "June, half my coworkers go to your class after shift. Do not tell them I told you. Do not tell them I go.", 82, 6200, { parent: juneClass });
+
+  await P("brad_hustles", "Tasha, I can pay the waitlist fee in $GALR. It's up 400%.", 92, 6400, { parent: tashaChair });
+  await P("tasha_braids", "Brad, the waitlist fee is $20 and it is not a token.", 91, 8800, { parent: tashaChair });
+  await P("larry_voss", "Tasha, Brad owes me rent. If he sits in your chair, call me. I will bring the paperwork.", 90, 7100, { parent: tashaChair });
+
+  await P("nan_cats", "Ollie, dear, Gerald follows you because you have eleven dogs and he has no shame. Bring him by at 6. I have tuna.", 100, 8200, { parent: olliePups });
+  await P("nina_bakes", "Ollie, three of those dogs have been staring into my café for a week. I gave them a croissant. I have regrets.", 99, 6900, { parent: olliePups });
+  await P("galrton_fire", "Ollie, if Gerald joins your pack, we cannot legally consider him a dog. We can consider him Gerald.", 98, 9100, { parent: olliePups });
+
+  await P("brad_hustles", "Sal, is the cat single? Asking for a friend who is me and who needs a mascot for $CATCOIN.", 108, 7400, { parent: salCat });
+  await P("sal_bodega", "The cat is married to the store. The store is married to me. Nobody is happy.", 107, 9600, { parent: salCat });
+  await P("ben_stayhome", "Sal sold me a birthday cake at 1:50am and a lighter for the candles. A++++ neighborhood institution.", 106, 6100, { parent: salCat });
+
+  // More everyday posts, mixed across the timeline
+  await P("dana_nurse", "Hospital cafeteria raised coffee to $4.50. The city raised parking to $400. At this point I'm paying to be employed.", 130, 11400);
+  await P("dana_nurse", "A man came in with a pothole injury and asked if we validate parking. Sir. This is an emergency room. Also no.", 260, 16800);
+  await P("maya_grad", "Today a customer asked for 'a latte but with no coffee, no milk, and no cup.' I gave him a napkin and he tipped $2.", 155, 8700);
+  await P("maya_grad", "Wrote 1,400 words on Galrton's civic imagery. Deleted it. Wrote 'the fog is a metaphor.' Kept it. Thesis is going great.", 320, 9300);
+  await P("theo_bike", "PSA: the bike lane on 4th is now a parking lane with extra steps. The steps are a curb.", 175, 7600);
+  await P("theo_bike", "Someone left a bike locked to a bike rack that was removed in 2019. It is floating. The lock is holding it to nothing. That is Galrton.", 355, 12800);
+  await P("nan_cats", "Gerald brought me a soda can today. Midnight Berry. He is either apologizing or building a case.", 205, 19600);
+  await P("nan_cats", "Linda sent me a letter about 'unauthorized feeding.' I sent her a letter about 'unauthorized surveillance.' We are pen pals now.", 400, 15200);
+  await P("gabe_cuts", "A cop sat in my chair today and complained about the Fire Department for forty minutes. I charged him for a beard trim and a therapy session.", 225, 11800);
+  await P("gabe_cuts", "New shop policy: anyone who says 'the fog is natural' while I am holding clippers pays double. I have made $180 this week.", 380, 13900);
+  await P("bea_books", "Story hour had a raccoon today. Not Gerald. A different raccoon. We now have a raccoon section. It is one book, chosen by the raccoon.", 245, 16200);
+  await P("bea_books", "Someone returned a library book 11 years late with a note that said 'sorry, I moved to Riverbend.' Riverbend is 2 miles away.", 420, 10400);
+  await P("wes_wrench", "City put a 'POTHOLE REPAIR' sign next to the crater. The sign is the repair. Rate my commute.", 285, 21700);
+  await P("kira_organizer", "Council meeting tonight: 90 minutes on the New Business agenda, and the Old Pier was item #14. We waited. We will keep waiting. We brought snacks.", 305, 9800);
+  await P("kira_organizer", "Reminder: 'Harbor Luxe Lofts' starts at $3,800 for a studio with no windows and a 'fog view.' The fog is free. The view is the fog.", 460, 12600);
+  await P("ben_stayhome", "Coupon haul: $12 off groceries, $4 off a haircut, 50% off a pothole alignment. The last one is not a coupon, that's just living here.", 335, 8200);
+  await P("zoe_high", "school WiFi blocked my meme page but not the school portal. so I now distribute memes via the portal. this is a hostage situation and I am the negotiator", 275, 23100);
+  await P("zoe_high", "update: got detention for 'misusing the portal.' the meme was about the portal. worth it", 430, 18700);
+  await P("dev_nights", "Night shift thought: if the fog is natural, why does it have a budget line? Asking for a poet who can't sleep.", 315, 11200);
+  await P("dev_nights", "The warehouse hired a 'vibe coordinator.' He walked around with a clipboard for four hours and left. I think he was the fog.", 465, 9400);
+  await P("june_yoga", "Today's class theme: 'Letting go of the G-Line.' Six people cried. One of them was me.", 345, 7800);
+  await P("tasha_braids", "Client brought her kid today. He asked why the city has a submarine and no pool. I have been thinking about it for six hours.", 360, 17300);
+  await P("ollie_paws", "Dog report: seven good boys, three good girls, one raccoon impostor. All eleven got chicken. The impostor got a receipt.", 410, 14100);
+  await P("sal_bodega", "A guy came in and asked if I sell 'authentic Galrton souvenirs.' I sold him a pothole pebble for $5. He framed it. I am not joking.", 445, 12900);
+
+  // Cross-talk between civilians and officials
+  await P("galrton_pd", "Dana, we responded to a 'meatball sub incident' on Mercer. The suspect said the sandwich 'attacked him first.'", 132, 14600, { parent: danaShift });
+  await P("karen_hoa", "Nan Prescott, I saw your cats on my Ring camera. Fourteen is a number. Fourteen is not a hobby.", 150, 9500, { parent: nanFeed });
+  await P("mayor_bell", "Gabe, I would like to formally commission a haircut. Payment in T-shirts. Two T-shirts.", 152, 8700, { parent: gabeChair });
+  await P("prof_kim", "Kira, your petition has better participation than the last municipal budget hearing. I am citing you in a footnote and a lecture.", 180, 8200, { parent: kiraClipboard });
+  await P("harbor_watch", "Kira, the fog is natural and the pier is 'under consideration.' Please direct further questions to the fog.", 190, 7900, { parent: kiraClipboard });
+  await P("metro_transit", "Theo, the bike lane is a multimodal corridor. The curb is a feature. The pothole is a landmark. Please ride safely.", 200, 10400, { parent: theoRepair });
+  await P("cluck_shack", "Ben, our ice cream machine is broken, but we can offer you a coupon for a coupon.", 210, 11200, { parent: benPickup });
+  await P("voidcola", "Sal, is the cat interested in a brand partnership? We are pivoting to 'real ingredients' and would like a real cat.", 230, 9100, { parent: salCat });
+  await P("sister_mary", "Tasha, if the boy needs a pool, Trinity Chapel has a baptismal font and a very generous interpretation of 'pool.'", 240, 12100, { parent: tashaChair });
+
   // ---- Social Graph (player follows 6 accounts so 11 accounts stay discoverable with Follow buttons!) ----
   const F = (a: string, b: string) => ({ followerId: id(a), followingId: id(b) });
   await db.insert(follows).values([
@@ -1025,6 +1214,23 @@ export async function seedDatabase(forceReset = false): Promise<void> {
     F("the_grater", "prof_kim"), F("the_grater", "harbor_watch"), F("galrton_pulse", "dr_melendez"),
     F("galrton_pulse", "galrton_fire"), F("galrton_pulse", "harbor_watch"), F("echo_zero", "harbor_watch"),
     F("echo_zero", "galrton_fire"), F("kora_tech", "prof_kim"), F("pixel_drifter", "harbor_watch"),
+    // Player follows a few neighbors, because the timeline is not just press releases
+    F("player_one", "dana_nurse"), F("player_one", "theo_bike"), F("player_one", "nan_cats"),
+    // Locals follow the player
+    F("dana_nurse", "player_one"), F("maya_grad", "player_one"), F("tasha_braids", "player_one"),
+    F("zoe_high", "player_one"), F("sal_bodega", "player_one"), F("ollie_paws", "player_one"),
+    F("kira_organizer", "player_one"), F("gabe_cuts", "player_one"),
+    // Neighborhood web
+    F("nan_cats", "gabe_cuts"), F("gabe_cuts", "nan_cats"), F("nan_cats", "ollie_paws"),
+    F("ollie_paws", "nan_cats"), F("ollie_paws", "sal_bodega"), F("sal_bodega", "ollie_paws"),
+    F("dana_nurse", "sister_mary"), F("dana_nurse", "dr_melendez"), F("dana_nurse", "june_yoga"),
+    F("june_yoga", "dana_nurse"), F("june_yoga", "luna_day"), F("tasha_braids", "nina_bakes"),
+    F("tasha_braids", "ben_stayhome"), F("ben_stayhome", "tasha_braids"), F("ben_stayhome", "cluck_shack"),
+    F("maya_grad", "nina_bakes"), F("maya_grad", "kora_tech"), F("maya_grad", "theo_bike"),
+    F("theo_bike", "wes_wrench"), F("wes_wrench", "theo_bike"), F("wes_wrench", "gal_parking"),
+    F("bea_books", "zoe_high"), F("zoe_high", "bea_books"), F("zoe_high", "metro_transit"),
+    F("dev_nights", "echo_zero"), F("dev_nights", "kira_organizer"), F("kira_organizer", "dev_nights"),
+    F("kira_organizer", "harbor_watch"), F("sal_bodega", "chef_marco"), F("gabe_cuts", "mayor_bell"),
   ]);
 
   const V = (h: string, optionId: string) => ({ userId: id(h), postId: poll, optionId });
@@ -1362,6 +1568,21 @@ export async function seedDatabase(forceReset = false): Promise<void> {
     N("harbor_watch", "mention", 185, harborPost4, false),
     N("chef_marco", "reply", 182, harborPost4, false),
     N("dr_melendez", "mention", 190, drPost5, false),
+    // Neighbors
+    N("dana_nurse", "mention", 6, danaShift, false),
+    N("dana_nurse", "follow", 40, null, false),
+    N("maya_grad", "mention", 12, mayaThesis, false),
+    N("nan_cats", "mention", 25, nanFeed, false),
+    N("nan_cats", "follow", 44, null, false),
+    N("kira_organizer", "mention", 55, kiraClipboard, false),
+    N("tasha_braids", "mention", 94, tashaChair, false),
+    N("tasha_braids", "follow", 60, null, false),
+    N("ollie_paws", "mention", 102, olliePups, false),
+    N("sal_bodega", "like", 90, intro, false),
+    N("sal_bodega", "follow", 70, null, false),
+    N("gabe_cuts", "mention", 33, gabeChair, false),
+    N("theo_bike", "like", 30, intro, false),
+    N("zoe_high", "mention", 70, zoeMeme, false),
     N("voidcola", "reply", 188, drPost5, false),
     N("galrton_fire", "mention", 195, firePost5, false),
     N("chef_marco", "reply", 192, firePost5, false),
@@ -1415,6 +1636,14 @@ export async function seedDatabase(forceReset = false): Promise<void> {
     M("sister_mary", "player_one", "Sam, the bake sale raised $3,200 for Gerald's defense. Justice is served.", 123, false),
     M("repo_ron", "player_one", "Sam, I repo'd Brad's kayak. He tried to pay in $GALR. I took the kayak.", 218, false),
     M("harbor_watch", "player_one", "Sam, the submarine has returned to strategic submersion. The fog is natural.", 143, false),
+    // Neighbors
+    M("dana_nurse", "player_one", "Sam, night shift again. If you're delivering near St. Jude's after 2 AM, knock on the ambulance bay door. I'll get you a coffee.", 58, false),
+    M("tasha_braids", "player_one", "Sam, your braids need a retwist. I have a slot in six weeks. Bring cardamom knots, not cash.", 66, false),
+    M("zoe_high", "player_one", "sam can you deliver to the school. I have $4 and a meme", 74, false),
+    M("sal_bodega", "player_one", "Sam, two cold drinks are behind the counter with your name on them. Cash only. The cat says hi (he doesn't).", 88, false),
+    M("ollie_paws", "player_one", "Sam, the pack walks past Old Pier at 3. Bring dog treats, not fries. Gerald will follow you either way.", 96, false),
+    M("kira_organizer", "player_one", "Sam, Thursday 7 PM at the pier gate. We need people to carry chairs. You're people now.", 104, false),
+    M("theo_bike", "player_one", "Sam, your brakes are still bad. Bring the bike by 4th and I'll fix them for $14. Yes, I know we're competition.", 112, false),
   ]);
 
   await db.insert(trends).values([

@@ -7,6 +7,36 @@ export interface AmbientPost {
 }
 
 export const AMBIENT_POSTS: AmbientPost[] = [
+  { handle: "dana_nurse", content: "Night four of five. A man just asked the ER for a 'quick checkup' at 3 AM because his foot 'felt weird.' His foot was fine. My will to live was not." },
+  { handle: "dana_nurse", content: "Reminder: the emergency room is for emergencies. Not for a splinter you've named and grown attached to." },
+  { handle: "maya_grad", content: "Customer ordered a 'deconstructed latte.' I gave him a cup of milk and a bean. He said it was 'bold.' Thesis chapter 5 writes itself." },
+  { handle: "maya_grad", content: "Nothing humbles a grad student faster than a 9 AM shift, a 2 PM seminar, and a landlord who thinks $1,400 is 'basically a steal.'" },
+  { handle: "theo_bike", content: "Fixed a bike today that had been locked to a signpost since the last administration. The lock had rusted into a sculpture. I left it. Art is art." },
+  { handle: "theo_bike", content: "The city painted a bike lane symbol over a pothole. The pothole is now a bike lane. Congratulations to everyone involved." },
+  { handle: "nan_cats", content: "Gerald came for dinner again. I told him he is a raccoon and cannot join the cat club. He sat on the fence and thought about it for an hour." },
+  { handle: "nan_cats", content: "Linda from the HOA says my cats are 'a nuisance.' My cats have never once sent a certified letter." },
+  { handle: "gabe_cuts", content: "Man sat in my chair, said 'don't make it look like I'm trying,' and fell asleep. Best customer of the month. Charged him $22 and a secret." },
+  { handle: "gabe_cuts", content: "Shop gossip: the Mayor asked for 'something vision-forward.' I gave him the same haircut as 2019. He tipped me a T-shirt." },
+  { handle: "bea_books", content: "Bookmobile is back on the road after three weeks. Twelve kids were waiting at the first stop. We are calling that a win." },
+  { handle: "bea_books", content: "A patron asked if we have 'anything that isn't about Galrton politics.' We have one shelf. It is mostly about the fog." },
+  { handle: "wes_wrench", content: "Three alignments today, all from the same crater, all from people who 'saw it and thought it would be fine.' It was not fine." },
+  { handle: "wes_wrench", content: "Estimate for a suspension rebuild: $340. Estimate for explaining why it costs $340 to someone who voted for the pothole budget: priceless." },
+  { handle: "kira_organizer", content: "Clipboard update: 4,100 signatures. The developer's lawyer says 'signatures are not a plan.' Neither is a loft with no windows, sir." },
+  { handle: "kira_organizer", content: "Thursday, 7 PM, pier gate. Bring a chair. We have 400 chairs and 401 people coming." },
+  { handle: "ben_stayhome", content: "Parenting hack: the Cluck & Go ice cream machine is broken at every location, which means my kids have stopped asking. The system works." },
+  { handle: "ben_stayhome", content: "Filled the tank, bought groceries, and used four coupons. The coupons saved more than the tank cost. Galrton economics." },
+  { handle: "zoe_high", content: "the G-Line was 22 minutes late so I made a meme about it and the G-Line is now 23 minutes late. correlation? causation? I'm 16, I don't know." },
+  { handle: "zoe_high", content: "my history teacher said Galrton was 'built on vision.' my dad said it was built on parking tickets. both of them are right and that's the problem" },
+  { handle: "dev_nights", content: "The warehouse at 3 AM is the quietest place in Galrton. You can hear the fog being invoiced." },
+  { handle: "dev_nights", content: "Poem rejected by the literary magazine. They said it was 'too municipal.' I have never been more complimented." },
+  { handle: "june_yoga", content: "Class tonight: six people, one fan on high, zero subscriptions. Luna Day charges $240 for tap water. I charge $12 for an actual stretch. Choose." },
+  { handle: "june_yoga", content: "A student told me their back hurts from 'the city.' I said that's not a diagnosis. They said it is in Galrton." },
+  { handle: "tasha_braids", content: "Six-week waitlist. Two cancellations. One Brad. Brad did not get a slot. Brad knows why." },
+  { handle: "tasha_braids", content: "Client paid in cash and cardamom knots. This is the correct currency. This is the only correct currency." },
+  { handle: "ollie_paws", content: "Eleven dogs, four neighborhoods, one raccoon trying to join the pack. I have explained the licensing requirements. Gerald has declined." },
+  { handle: "ollie_paws", content: "A dog named Kevin ate a parking ticket today. Honestly? Hero." },
+  { handle: "sal_bodega", content: "Open 6 to 2. The cat is the manager. If the cat is asleep, we are technically closed." },
+  { handle: "sal_bodega", content: "A man tried to return a lottery ticket because it 'didn't work.' I refunded him a piece of advice. He was not satisfied." },
   { handle: "the_grater", content: "BREAKING: Galrton City Council bans poverty within city limits; homeless population fined $500 each for noncompliance." },
   { handle: "the_grater", content: "Area man proudly announces he is 'debt-free' after moving all his bills into his spam folder." },
   { handle: "the_grater", content: "REPORT: 94% of Galrton road construction cones are simply standing there for emotional support." },
@@ -67,6 +97,66 @@ const GENERIC_REPLIES = [
 ];
 
 export const PERSONA_REPLIES: Record<string, string[]> = {
+  dana_nurse: [
+    "I've seen this exact post cause a three-hour ER wait. I'm not saying it's your fault. I'm saying it's your fault.",
+    "Please do not come to the ER about this. Please. I am asking as a human.",
+  ],
+  maya_grad: [
+    "Adding this to my thesis under 'primary sources.' My advisor will be thrilled or horrified.",
+    "This is the most coherent thing anyone has said about Galrton all week, and I'm including my own dissertation.",
+  ],
+  theo_bike: [
+    "I can fix that for $14, but the pothole will do it again by Thursday.",
+    "Every wheel I fix is a tiny protest against city planning. Yours is now part of the movement.",
+  ],
+  nan_cats: [
+    "Dear, come by at 6. I have tuna and opinions.",
+    "The cats have reviewed your post and they approve. Gerald abstained.",
+  ],
+  gabe_cuts: [
+    "This is going in the chair tomorrow. No names, just the story.",
+    "Son, I've heard worse in my shop, and I've heard it while holding clippers.",
+  ],
+  bea_books: [
+    "I'm printing this out and putting it on the bookmobile. Twelve kids will read it. That's a bestseller here.",
+    "Have you considered a library card? It's free and it outlasts every app in this city.",
+  ],
+  wes_wrench: [
+    "Bring it by the shop. I'll look at it, sigh at it, and charge you fairly.",
+    "That's a suspension issue. Everything in this city is a suspension issue.",
+  ],
+  kira_organizer: [
+    "Thursday, 7 PM, pier gate. Bring this energy and a folding chair.",
+    "This is going on a sign. I have four clipboards and a megaphone, and now I have a slogan.",
+  ],
+  ben_stayhome: [
+    "Three kids, one budget, zero patience for the parking authority. Solidarity.",
+    "I have a coupon for that. I have a coupon for everything. It's a lifestyle.",
+  ],
+  zoe_high: [
+    "this is so real. saving this. posting it on the school portal at 2am",
+    "no notes. actually one note: the G-Line is worse than you think and I can prove it with timestamps",
+  ],
+  dev_nights: [
+    "Read this on my break. Wrote a poem about it. Deleted the poem. Kept the feeling.",
+    "'Too municipal' is a compliment in this city. Wear it.",
+  ],
+  june_yoga: [
+    "Come to class. $12, mats included. The fan only works on high, which is also a teaching.",
+    "This is a lot of tension for someone who hasn't stretched since 2019. Just saying.",
+  ],
+  tasha_braids: [
+    "Say it louder. I have six weeks of clients who would agree.",
+    "Cash or cardamom knots. That's the policy. Brad is exempt from both.",
+  ],
+  ollie_paws: [
+    "Kevin the dog read this and wagged. Kevin cannot read. Kevin wagged anyway.",
+    "I'll bring the pack by. Gerald will follow. Gerald always follows.",
+  ],
+  sal_bodega: [
+    "The cat stared at your post for a while. That's the cat's version of a like.",
+    "This is why I stay open until 2. That, and the cat refuses to leave.",
+  ],
   the_grater: [
     "We are putting this on the front page tomorrow, out of context.",
     "Sources close to the situation confirm: yikes.",
@@ -193,6 +283,66 @@ export const PERSONA_REPLIES: Record<string, string[]> = {
 };
 
 export const PERSONA_DMS: Record<string, string[]> = {
+  dana_nurse: [
+    "Sam, if you get hurt on a delivery, come to St. Jude's. Do not take a cab to the hospital, take an ambulance. Tony will charge you $18.",
+    "Night shift again. If you're up at 4 AM, so am I. Solidarity.",
+  ],
+  maya_grad: [
+    "Sam, can I quote you in my thesis? You're a courier. That's primary source material.",
+    "I'm working the counter tomorrow. Coffee's on me if you bring me a story about Brad.",
+  ],
+  theo_bike: [
+    "Sam, we're competition but I'll still fix your brakes. Bring it by 4th.",
+    "Crater took another wheel today. I'm starting a wall of shame. Your name is on it. Sorry.",
+  ],
+  nan_cats: [
+    "Sam, dear, are you eating enough? Come by at 6. I have soup and fourteen cats.",
+    "Gerald is asking about you. I don't speak raccoon, but the tone was fond.",
+  ],
+  gabe_cuts: [
+    "Sam, you need a haircut. Not a criticism, an observation from a professional.",
+    "Heard something about the harbor in my chair today. Come by, I'll tell you while I trim.",
+  ],
+  bea_books: [
+    "Sam, the bookmobile needs strong arms Saturday. I pay in gratitude and a library card.",
+    "Someone donated a box of books about the fog. The fog, Sam. Twelve books.",
+  ],
+  wes_wrench: [
+    "Sam, your rear wheel is still crooked. I can see it from here.",
+    "Brad asked if I take $GALR. I've started locking my toolbox.",
+  ],
+  kira_organizer: [
+    "Sam, we're short on people to carry chairs Thursday. You're on the list now.",
+    "The developer's lawyer called us 'a vibes problem.' We're putting it on a sign.",
+  ],
+  ben_stayhome: [
+    "Sam, I have a coupon for your bike shop. Wait, that's Theo's. I have a coupon for everything.",
+    "School run at 7:40 if you ever want to see what a bike trailer and three kids can do.",
+  ],
+  zoe_high: [
+    "sam can you deliver to the school. I have $4 and a meme",
+    "ok so the G-Line app says 2 min and it has said 2 min for 30 min. thoughts?",
+  ],
+  dev_nights: [
+    "Sam, if you're ever doing the 2 AM warehouse run, come by. I'll read you something bad.",
+    "Wrote a poem about a courier. It's four lines. Three are about the rain.",
+  ],
+  june_yoga: [
+    "Sam, your shoulders are at your ears. Come Thursday. $12. First class free.",
+    "Luna Day said my class 'lacks frequency.' She charges $240 for tap water.",
+  ],
+  tasha_braids: [
+    "Sam, your braids need a retwist. I have a slot in six weeks. That's the good news.",
+    "If Brad asks where I live, you don't know. If he asks in $GALR, you still don't know.",
+  ],
+  ollie_paws: [
+    "Sam, the pack is walking past Old Pier at 3. Come by. Bring dog treats, not fries.",
+    "Gerald followed us for six blocks today. The dogs have accepted him. I have not.",
+  ],
+  sal_bodega: [
+    "Sam, the cat says hi. The cat does not say hi. That's how you know it's important.",
+    "I set aside two cold drinks for you. Cash only. The cat does not take $GALR.",
+  ],
   kora_tech: [
     "Ha, fair. Swing by Foundry Row after noon, door code is 4092.",
     "Did you see Dax claiming pigeons have USB-C ports? Honestly at this point I'd check one.",

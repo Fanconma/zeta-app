@@ -8,6 +8,7 @@ import type { PublicUser } from "@/lib/types";
 import { CURATED_IN_GAME_MEDIA } from "@/lib/format";
 import { UserAvatar, ZetaLogo } from "./ZetaIcons";
 import { UserDirectoryRow } from "./ExploreView";
+import { useI18n } from "@/lib/i18n/provider";
 
 const ACCENT_SWATCHES = [
   "#00D1B2",
@@ -36,6 +37,7 @@ export function AuthModal({
   onClose: () => void;
   onSuccess: (user: PublicUser) => void;
 }) {
+  const { t } = useI18n();
   const [mode, setMode] = useState<"login" | "register">(initialMode);
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -65,13 +67,13 @@ export function AuthModal({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Authentication failed");
+        setError(data.error || t("Authentication failed"));
         return;
       }
       onSuccess(data.user);
       onClose();
     } catch {
-      setError("Network error while connecting to Zeta node");
+      setError(t("Network error while connecting to Zeta node"));
     } finally {
       setLoading(false);
     }
@@ -91,10 +93,10 @@ export function AuthModal({
         onSuccess(data.user);
         onClose();
       } else {
-        setError(data.error || "Could not sign in");
+        setError(data.error || t("Could not sign in"));
       }
     } catch {
-      setError("Network error");
+      setError(t("Network error"));
     } finally {
       setLoading(false);
     }
@@ -113,7 +115,7 @@ export function AuthModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("Close")}
           className="absolute top-3.5 left-3.5 w-9 h-9 rounded-full hover:bg-[var(--z-hover-strong)] flex items-center justify-center cursor-pointer"
         >
           <X className="w-5 h-5" />
@@ -124,10 +126,10 @@ export function AuthModal({
         </div>
 
         <h2 className="text-[24px] font-extrabold tracking-tight text-center">
-          {mode === "login" ? "Sign in to Zeta" : "Create your Zeta account"}
+          {mode === "login" ? t("Sign in to Zeta") : t("Create your Zeta account")}
         </h2>
         <p className="text-[13px] text-[var(--z-text-muted)] text-center mt-1">
-          Join the conversation in Galrton
+          {t("Join the conversation in Galrton")}
         </p>
 
         {/* Saved account */}
@@ -138,12 +140,12 @@ export function AuthModal({
           className="mt-5 w-full py-2.5 px-4 rounded-full bg-[var(--z-inverse-bg)] text-[var(--z-inverse-text)] font-bold text-[14px] hover:opacity-90 transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
         >
           <Sparkles className="w-4 h-4" />
-          Continue as Sam Rivera
+          {t("Continue as Sam Rivera")}
         </button>
 
         <div className="my-4 flex items-center gap-3 text-xs text-[var(--z-text-muted)]">
           <div className="h-[1px] flex-1 bg-[var(--z-border)]" />
-          <span>or</span>
+          <span>{t("or")}</span>
           <div className="h-[1px] flex-1 bg-[var(--z-border)]" />
         </div>
 
@@ -152,7 +154,7 @@ export function AuthModal({
             <>
               <div>
                 <label className="text-xs font-medium text-[var(--z-text-muted)] block mb-1">
-                  Display name
+                  {t("Display name")}
                 </label>
                 <input
                   type="text"
@@ -160,13 +162,13 @@ export function AuthModal({
                   maxLength={50}
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="e.g. Jordan Kai"
+                  placeholder={t("e.g. Jordan Kai")}
                   className="w-full h-11 px-3.5 rounded-lg bg-[var(--z-bg)] border border-[var(--z-border)] focus:border-[var(--z-accent)] text-[15px] outline-none"
                 />
               </div>
               <div>
                 <label className="text-xs font-medium text-[var(--z-text-muted)] block mb-1">
-                  Handle
+                  {t("Handle")}
                 </label>
                 <div className="relative">
                   <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--z-text-muted)]">
@@ -182,14 +184,14 @@ export function AuthModal({
                         e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "")
                       )
                     }
-                    placeholder="jordan_k"
+                    placeholder={t("jordan_k")}
                     className="w-full h-11 pl-8 pr-3.5 rounded-lg bg-[var(--z-bg)] border border-[var(--z-border)] focus:border-[var(--z-accent)] text-[15px] outline-none"
                   />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-medium text-[var(--z-text-muted)] block mb-1">
-                  Email
+                  {t("Email")}
                 </label>
                 <input
                   type="email"
@@ -197,7 +199,7 @@ export function AuthModal({
                   maxLength={120}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="jordan@zmail.net"
+                  placeholder={t("jordan@zmail.net")}
                   className="w-full h-11 px-3.5 rounded-lg bg-[var(--z-bg)] border border-[var(--z-border)] focus:border-[var(--z-accent)] text-[15px] outline-none"
                 />
               </div>
@@ -207,14 +209,14 @@ export function AuthModal({
           {mode === "login" && (
             <div>
               <label className="text-xs font-medium text-[var(--z-text-muted)] block mb-1">
-                Handle or email
+                {t("Handle or email")}
               </label>
               <input
                 type="text"
                 required
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="Email or @handle"
+                placeholder={t("Email or @handle")}
                 className="w-full h-11 px-3.5 rounded-lg bg-[var(--z-bg)] border border-[var(--z-border)] focus:border-[var(--z-accent)] text-[15px] outline-none"
               />
             </div>
@@ -222,7 +224,7 @@ export function AuthModal({
 
           <div>
             <label className="text-xs font-medium text-[var(--z-text-muted)] block mb-1">
-              Password
+              {t("Password")}
             </label>
             <input
               type="password"
@@ -231,7 +233,7 @@ export function AuthModal({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={
-                mode === "login" ? "Password" : "At least 6 characters"
+                mode === "login" ? t("Password") : t("At least 6 characters")
               }
               className="w-full h-11 px-3.5 rounded-lg bg-[var(--z-bg)] border border-[var(--z-border)] focus:border-[var(--z-accent)] text-[15px] outline-none"
             />
@@ -240,14 +242,14 @@ export function AuthModal({
           {mode === "register" && (
             <div>
               <label className="text-xs font-medium text-[var(--z-text-muted)] block mb-1">
-                Bio (optional)
+                {t("Bio (optional)")}
               </label>
               <input
                 type="text"
                 maxLength={160}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                placeholder="Tell Galrton about yourself"
+                placeholder={t("Tell Galrton about yourself")}
                 className="w-full h-11 px-3.5 rounded-lg bg-[var(--z-bg)] border border-[var(--z-border)] focus:border-[var(--z-accent)] text-[15px] outline-none"
               />
             </div>
@@ -265,7 +267,7 @@ export function AuthModal({
             className="w-full mt-2 py-2.5 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-[15px] hover:bg-[var(--z-accent-hover)] transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-            {mode === "login" ? "Sign in" : "Create account"}
+            {mode === "login" ? t("Sign in") : t("Create account")}
           </button>
         </form>
 
@@ -281,7 +283,7 @@ export function AuthModal({
                 }}
                 className="text-[var(--z-accent)] font-semibold hover:underline cursor-pointer"
               >
-                Sign up
+                {t("Sign up")}
               </button>
             </>
           ) : (
@@ -295,7 +297,7 @@ export function AuthModal({
                 }}
                 className="text-[var(--z-accent)] font-semibold hover:underline cursor-pointer"
               >
-                Sign in
+                {t("Sign in")}
               </button>
             </>
           )}
@@ -314,6 +316,7 @@ export function EditProfileModal({
   onClose: () => void;
   onSaved: (updated: PublicUser) => void;
 }) {
+  const { t } = useI18n();
   const [displayName, setDisplayName] = useState(user.displayName);
   const [bio, setBio] = useState(user.bio);
   const [location, setLocation] = useState(user.location);
@@ -345,13 +348,13 @@ export function EditProfileModal({
       const res = await zfetch("/api/upload", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Upload failed");
+        setError(data.error || t("Upload failed"));
         return;
       }
       if (kind === "avatar") setAvatarUrl(data.url);
       else setBannerUrl(data.url);
     } catch {
-      setError("Upload failed");
+      setError(t("Upload failed"));
     } finally {
       setUploadingKind(null);
     }
@@ -359,7 +362,7 @@ export function EditProfileModal({
 
   async function handleSave() {
     if (!displayName.trim()) {
-      setError("Name cannot be empty");
+      setError(t("Name cannot be empty"));
       return;
     }
     setSaving(true);
@@ -380,13 +383,13 @@ export function EditProfileModal({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Could not save profile");
+        setError(data.error || t("Could not save profile"));
         return;
       }
       onSaved(data.user);
       onClose();
     } catch {
-      setError("Network error while saving profile");
+      setError(t("Network error while saving profile"));
     } finally {
       setSaving(false);
     }
@@ -408,11 +411,11 @@ export function EditProfileModal({
               type="button"
               onClick={onClose}
               className="w-9 h-9 -ml-2 rounded-full hover:bg-[var(--z-hover-strong)] flex items-center justify-center cursor-pointer"
-              aria-label="Close"
+              aria-label={t("Close")}
             >
               <X className="w-5 h-5" />
             </button>
-            <h2 className="text-[19px] font-bold">Edit profile</h2>
+            <h2 className="text-[19px] font-bold">{t("Edit profile")}</h2>
           </div>
           <button
             type="button"
@@ -454,7 +457,7 @@ export function EditProfileModal({
             {bannerUrl && (
               <img
                 src={bannerUrl}
-                alt="Banner preview"
+                alt={t("Banner preview")}
                 className="w-full h-full object-cover opacity-80"
               />
             )}
@@ -463,7 +466,7 @@ export function EditProfileModal({
                 type="button"
                 onClick={() => bannerInput.current?.click()}
                 className="w-10 h-10 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer"
-                title="Upload banner"
+                title={t("Upload banner")}
               >
                 {uploadingKind === "banner" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -476,7 +479,7 @@ export function EditProfileModal({
                   type="button"
                   onClick={() => setBannerUrl(null)}
                   className="w-10 h-10 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer"
-                  title="Remove banner"
+                  title={t("Remove banner")}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -499,7 +502,7 @@ export function EditProfileModal({
                 type="button"
                 onClick={() => avatarInput.current?.click()}
                 className="absolute inset-1 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition cursor-pointer"
-                title="Upload avatar"
+                title={t("Upload avatar")}
               >
                 {uploadingKind === "avatar" ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -520,7 +523,7 @@ export function EditProfileModal({
                       ? "border-[var(--z-accent)]"
                       : "border-transparent opacity-75 hover:opacity-100"
                   }`}
-                  title="Use preset portrait"
+                  title={t("Use preset portrait")}
                 >
                   <img src={src} alt="Preset" className="w-full h-full object-cover" />
                 </button>
@@ -534,9 +537,9 @@ export function EditProfileModal({
                     : "border-transparent opacity-75 hover:opacity-100"
                 }`}
                 style={{ backgroundColor: avatarAccent }}
-                title="Use monogram initials"
+                title={t("Use monogram initials")}
               >
-                AZ
+                {t("AZ")}
               </button>
             </div>
           </div>
@@ -548,7 +551,7 @@ export function EditProfileModal({
 
             <div className="rounded-lg border border-[var(--z-border)] focus-within:border-[var(--z-accent)] px-3 py-2 transition">
               <div className="flex justify-between text-xs text-[var(--z-text-muted)]">
-                <span>Name</span>
+                <span>{t("Name")}</span>
                 <span className="tabular-nums">{displayName.length} / 50</span>
               </div>
               <input
@@ -562,7 +565,7 @@ export function EditProfileModal({
 
             <div className="rounded-lg border border-[var(--z-border)] focus-within:border-[var(--z-accent)] px-3 py-2 transition">
               <div className="flex justify-between text-xs text-[var(--z-text-muted)]">
-                <span>Bio</span>
+                <span>{t("Bio")}</span>
                 <span className="tabular-nums">{bio.length} / 160</span>
               </div>
               <textarea
@@ -576,24 +579,24 @@ export function EditProfileModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="rounded-lg border border-[var(--z-border)] focus-within:border-[var(--z-accent)] px-3 py-2 transition">
-                <div className="text-xs text-[var(--z-text-muted)]">Location</div>
+                <div className="text-xs text-[var(--z-text-muted)]">{t("Location")}</div>
                 <input
                   type="text"
                   maxLength={60}
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="Eastside, Galrton"
+                  placeholder={t("Eastside, Galrton")}
                   className="w-full bg-transparent text-[14px] text-[var(--z-text)] outline-none mt-0.5"
                 />
               </div>
               <div className="rounded-lg border border-[var(--z-border)] focus-within:border-[var(--z-accent)] px-3 py-2 transition">
-                <div className="text-xs text-[var(--z-text-muted)]">Website</div>
+                <div className="text-xs text-[var(--z-text-muted)]">{t("Website")}</div>
                 <input
                   type="text"
                   maxLength={100}
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
-                  placeholder="yoursite.net"
+                  placeholder={t("yoursite.net")}
                   className="w-full bg-transparent text-[14px] text-[var(--z-text)] outline-none mt-0.5"
                 />
               </div>
@@ -602,7 +605,7 @@ export function EditProfileModal({
             {/* Banner presets */}
             <div>
               <div className="text-xs text-[var(--z-text-muted)] mb-1.5">
-                Quick banner presets
+                {t("Quick banner presets")}
               </div>
               <div className="grid grid-cols-4 gap-2">
                 {CURATED_IN_GAME_MEDIA.slice(0, 4).map((m) => (
@@ -629,7 +632,7 @@ export function EditProfileModal({
             {/* Accent badge color */}
             <div>
               <div className="text-xs text-[var(--z-text-muted)] mb-1.5">
-                Badge color
+                {t("Badge color")}
               </div>
               <div className="flex items-center gap-2">
                 {ACCENT_SWATCHES.map((hex) => (
@@ -676,6 +679,7 @@ export function ConnectionsModal({
   onSelectUser: (handle: string) => void;
   onFollowToggle: (handle: string) => void;
 }) {
+  const { t } = useI18n();
   const [tab, setTab] = useState<"followers" | "following">(initialTab);
   const list = tab === "followers" ? followers : following;
 
@@ -762,6 +766,7 @@ export function LightboxModal({
   alt: string;
   onClose: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <div
       onClick={onClose}
@@ -770,7 +775,7 @@ export function LightboxModal({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Close image viewer"
+        aria-label={t("Close image viewer")}
         className="absolute top-4 left-4 w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-white flex items-center justify-center border border-white/15 cursor-pointer"
       >
         <X className="w-5 h-5" />

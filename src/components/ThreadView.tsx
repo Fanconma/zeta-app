@@ -22,6 +22,7 @@ import { PostCard, ContextNote, type PostActionHandlers } from "./PostCard";
 import { PostComposer } from "./PostComposer";
 import { RichText } from "./RichText";
 import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
+import { useI18n } from "@/lib/i18n/provider";
 
 export function ThreadView({
   post,
@@ -46,6 +47,7 @@ export function ThreadView({
   onRequireAuth: () => void;
   onToast: (msg: string) => void;
 }) {
+  const { t, tc } = useI18n();
   return (
     <div>
       {/* Sticky header */}
@@ -57,11 +59,11 @@ export function ThreadView({
           type="button"
           onClick={onBack}
           className="w-9 h-9 -ml-2 rounded-full flex items-center justify-center hover:bg-[var(--z-hover-strong)] transition cursor-pointer"
-          aria-label="Go back"
+          aria-label={t("Go back")}
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-[19px] font-bold tracking-tight">Post</h1>
+        <h1 className="text-[19px] font-bold tracking-tight">{t("Post")}</h1>
       </div>
 
       {loading && !post ? (
@@ -70,16 +72,16 @@ export function ThreadView({
         </div>
       ) : !post ? (
         <div className="p-12 text-center">
-          <p className="text-lg font-bold">This post doesn&apos;t exist</p>
+          <p className="text-lg font-bold">{t("This post doesn't exist")}</p>
           <p className="text-sm text-[var(--z-text-muted)] mt-1">
-            It may have been deleted by its author.
+            {t("It may have been deleted by its author.")}
           </p>
           <button
             type="button"
             onClick={onBack}
             className="mt-4 px-5 py-2 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-sm cursor-pointer"
           >
-            Back to timeline
+            {t("Back to timeline")}
           </button>
         </div>
       ) : (
@@ -148,7 +150,7 @@ export function ThreadView({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--z-border)] hover:border-[var(--z-danger)] hover:text-[var(--z-danger)] text-xs font-semibold text-[var(--z-text-muted)] transition cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  Delete
+                  {t("Delete")}
                 </button>
               ) : (
                 <button
@@ -160,14 +162,14 @@ export function ThreadView({
                       : "bg-[var(--z-inverse-bg)] text-[var(--z-inverse-text)] hover:opacity-90"
                   }`}
                 >
-                  {post.author.isFollowing ? "Following" : "Follow"}
+                  {post.author.isFollowing ? t("Following") : t("Follow")}
                 </button>
               )}
             </div>
 
             {post.content && (
               <RichText
-                text={post.content}
+                text={tc(post.content)}
                 onSelectTag={handlers.onSelectTag}
                 onSelectUser={handlers.onSelectUser}
                 className="mt-3.5 text-[18px] leading-[1.45] text-[var(--z-text)]"
@@ -186,7 +188,7 @@ export function ThreadView({
               >
                 <img
                   src={post.mediaUrl}
-                  alt={post.mediaAlt || "Post image"}
+                  alt={post.mediaAlt || t("Post image")}
                   className="w-full max-h-[500px] object-cover block"
                 />
               </div>
@@ -251,7 +253,7 @@ export function ThreadView({
                 })}
                 <div className="text-[13px] text-[var(--z-text-muted)] tabular-nums">
                   {post.poll.totalVotes.toLocaleString()} votes ·{" "}
-                  {post.poll.isEnded ? "Final results" : "Open poll"}
+                  {post.poll.isEnded ? t("Final results") : t("Open poll")}
                 </div>
               </div>
             )}
@@ -281,20 +283,20 @@ export function ThreadView({
                     </span>
                   </div>
                   <p className="mt-1 text-[14px] leading-snug whitespace-pre-wrap">
-                    {post.quotedPost.content}
+                    {tc(post.quotedPost.content)}
                   </p>
                 </div>
                 {post.quotedPost.mediaUrl && (
                   <img
                     src={post.quotedPost.mediaUrl}
-                    alt={post.quotedPost.mediaAlt || "Quoted media"}
+                    alt={post.quotedPost.mediaAlt || t("Quoted media")}
                     className="w-full max-h-56 object-cover border-t border-[var(--z-border)]"
                   />
                 )}
               </div>
             )}
 
-            {post.contextNote && <ContextNote text={post.contextNote} />}
+            {post.contextNote && <ContextNote text={tc(post.contextNote)} />}
 
             {/* Full timestamp & views */}
             <div className="mt-3.5 pb-3 border-b border-[var(--z-border)] flex flex-wrap items-center gap-1.5 text-[14px] text-[var(--z-text-muted)] tabular-nums">
@@ -320,7 +322,7 @@ export function ThreadView({
                 <strong className="text-[var(--z-text)] font-bold">
                   {post.counts.reposts}
                 </strong>{" "}
-                {post.counts.reposts === 1 ? "Repost" : "Reposts"}
+                {post.counts.reposts === 1 ? t("Repost") : "Reposts"}
               </span>
               <span>
                 <strong className="text-[var(--z-text)] font-bold">
@@ -341,7 +343,7 @@ export function ThreadView({
               <button
                 type="button"
                 onClick={() => handlers.onReply(post)}
-                title="Reply"
+                title={t("Reply")}
                 className="w-10 h-10 rounded-full flex items-center justify-center hover:text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] transition cursor-pointer"
               >
                 <MessageCircle className="w-5 h-5" />
@@ -349,7 +351,7 @@ export function ThreadView({
               <button
                 type="button"
                 onClick={() => handlers.onRepost(post.id)}
-                title={post.viewer.reposted ? "Undo repost" : "Repost"}
+                title={post.viewer.reposted ? t("Undo repost") : t("Repost")}
                 className={`w-10 h-10 rounded-full flex items-center justify-center transition cursor-pointer ${
                   post.viewer.reposted
                     ? "text-[var(--z-repost)] bg-[var(--z-repost-soft)]"
@@ -361,7 +363,7 @@ export function ThreadView({
               <button
                 type="button"
                 onClick={() => handlers.onQuote(post)}
-                title="Quote post"
+                title={t("Quote post")}
                 className="w-10 h-10 rounded-full flex items-center justify-center hover:text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] transition cursor-pointer"
               >
                 <Quote className="w-[18px] h-[18px]" />
@@ -369,7 +371,7 @@ export function ThreadView({
               <button
                 type="button"
                 onClick={() => handlers.onLike(post.id)}
-                title="Like"
+                title={t("Like")}
                 className={`w-10 h-10 rounded-full flex items-center justify-center transition cursor-pointer ${
                   post.viewer.liked
                     ? "text-[var(--z-like)]"
@@ -383,7 +385,7 @@ export function ThreadView({
               <button
                 type="button"
                 onClick={() => handlers.onBookmark(post.id)}
-                title="Bookmark"
+                title={t("Bookmark")}
                 className={`w-10 h-10 rounded-full flex items-center justify-center transition cursor-pointer ${
                   post.viewer.bookmarked
                     ? "text-[var(--z-accent)]"
@@ -399,7 +401,7 @@ export function ThreadView({
               <button
                 type="button"
                 onClick={() => handlers.onShare(post)}
-                title="Copy link"
+                title={t("Copy link")}
                 className="w-10 h-10 rounded-full flex items-center justify-center hover:text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] transition cursor-pointer"
               >
                 <Share className="w-5 h-5" />
@@ -412,7 +414,7 @@ export function ThreadView({
             currentUser={currentUser}
             parentPostId={post.id}
             replyingToHandle={post.author.handle}
-            placeholder="Post your reply"
+            placeholder={t("Post your reply")}
             submitLabel="Reply"
             compact
             onCreated={onReplyCreated}

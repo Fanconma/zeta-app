@@ -17,6 +17,7 @@ import {
 import type { PostView, PublicUser } from "@/lib/types";
 import { CURATED_IN_GAME_MEDIA, formatRelativeTime } from "@/lib/format";
 import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
+import { useI18n } from "@/lib/i18n/provider";
 
 const QUICK_EMOJIS = [
   "⚡",
@@ -49,8 +50,8 @@ const MAX_CHARS = 280;
 
 export function PostComposer({
   currentUser,
-  placeholder = "What's happening in Galrton?",
-  submitLabel = "Post",
+  placeholder,
+  submitLabel,
   parentPostId = null,
   replyingToHandle = null,
   quotedPost = null,
@@ -72,6 +73,9 @@ export function PostComposer({
   onRequireAuth: () => void;
   onToast: (msg: string) => void;
 }) {
+  const { t, tc } = useI18n();
+  const placeholderText = placeholder ?? t("What's happening in Galrton?");
+  const submitText = submitLabel ?? t("Post");
   const [content, setContent] = useState("");
   const [mediaUrl, setMediaUrl] = useState<string | null>(null);
   const [mediaAlt, setMediaAlt] = useState("");
@@ -135,7 +139,7 @@ export function PostComposer({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Upload failed");
+        setError(data.error || t("Upload failed"));
         return;
       }
       setMediaUrl(data.url);
@@ -143,7 +147,7 @@ export function PostComposer({
       setShowPoll(false);
       setShowGallery(false);
     } catch {
-      setError("Failed to upload image");
+      setError(t("Failed to upload image"));
     } finally {
       setUploading(false);
     }
@@ -178,7 +182,7 @@ export function PostComposer({
         return;
       }
       if (!res.ok) {
-        setError(data.error || "Could not publish post");
+        setError(data.error || t("Could not publish post"));
         return;
       }
 
@@ -191,9 +195,9 @@ export function PostComposer({
       setShowGallery(false);
       setShowEmojis(false);
       onCreated(data.post);
-      onToast(parentPostId ? "Reply sent" : "Your post was published");
+      onToast(parentPostId ? t("Reply sent") : t("Your post was published"));
     } catch {
-      setError("Network error while publishing post");
+      setError(t("Network error while publishing post"));
     } finally {
       setSubmitting(false);
     }
@@ -259,7 +263,7 @@ export function PostComposer({
               }
             }}
             placeholder={
-              currentUser ? placeholder : "Sign in to broadcast on Zeta..."
+              currentUser ? placeholderText : t("Sign in to broadcast on Zeta...")
             }
             rows={compact ? 1 : 2}
             className="w-full bg-transparent text-[var(--z-text)] placeholder:text-[var(--z-text-muted)] text-[18px] sm:text-[19px] leading-snug resize-none outline-none py-1.5"
@@ -270,7 +274,7 @@ export function PostComposer({
             <div className="relative mt-2 rounded-2xl overflow-hidden border border-[var(--z-border)] bg-[var(--z-surface)]">
               <img
                 src={mediaUrl}
-                alt={mediaAlt || "Attachment preview"}
+                alt={mediaAlt || t("Attachment preview")}
                 className="w-full max-h-[300px] object-cover block"
               />
               <button
@@ -281,7 +285,7 @@ export function PostComposer({
                   setShowAltInput(false);
                 }}
                 className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center backdrop-blur-sm transition cursor-pointer"
-                aria-label="Remove image"
+                aria-label={t("Remove image")}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -290,7 +294,7 @@ export function PostComposer({
                 onClick={() => setShowAltInput((v) => !v)}
                 className="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-black/75 hover:bg-black text-white text-[11px] font-semibold tracking-wide backdrop-blur-sm transition cursor-pointer"
               >
-                {mediaAlt ? "ALT ✓" : "+ ALT"}
+                {mediaAlt ? t("ALT ✓") : t("+ ALT")}
               </button>
               {showAltInput && (
                 <div className="p-2 bg-black/85 border-t border-[var(--z-border)]">
@@ -298,7 +302,7 @@ export function PostComposer({
                     type="text"
                     value={mediaAlt}
                     onChange={(e) => setMediaAlt(e.target.value)}
-                    placeholder="Add image description (alt text)..."
+                    placeholder={t("Add image description (alt text)...")}
                     maxLength={200}
                     className="w-full text-xs text-white bg-transparent outline-none placeholder:text-zinc-400"
                   />
@@ -311,7 +315,7 @@ export function PostComposer({
           {showPoll && (
             <div className="mt-2 rounded-2xl border border-[var(--z-border)] p-3 space-y-2.5 bg-[var(--z-surface)]/50">
               <div className="flex items-center justify-between text-xs font-semibold text-[var(--z-text-muted)]">
-                <span>Create Poll</span>
+                <span>{t("Create Poll")}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -320,7 +324,7 @@ export function PostComposer({
                   }}
                   className="text-[var(--z-danger)] hover:underline cursor-pointer"
                 >
-                  Remove poll
+                  {t("Remove poll")}
                 </button>
               </div>
               {pollOptions.map((opt, idx) => (
@@ -333,7 +337,7 @@ export function PostComposer({
                       next[idx] = e.target.value;
                       setPollOptions(next);
                     }}
-                    placeholder={`Choice ${idx + 1}${idx >= 2 ? " (optional)" : ""}`}
+                    placeholder={`Choice ${idx + 1}${idx >= 2 ? t(" (optional)") : ""}`}
                     maxLength={60}
                     className="flex-1 px-3 py-2 rounded-lg bg-[var(--z-bg)] border border-[var(--z-border)] focus:border-[var(--z-accent)] text-sm text-[var(--z-text)] outline-none transition"
                   />
@@ -344,7 +348,7 @@ export function PostComposer({
                         setPollOptions(pollOptions.filter((_, i) => i !== idx))
                       }
                       className="p-1.5 rounded-full hover:bg-[var(--z-hover)] text-[var(--z-text-muted)] cursor-pointer"
-                      aria-label="Remove choice"
+                      aria-label={t("Remove choice")}
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -362,20 +366,20 @@ export function PostComposer({
                   </button>
                 ) : (
                   <span className="text-xs text-[var(--z-text-muted)]">
-                    Max 4 choices
+                    {t("Max 4 choices")}
                   </span>
                 )}
                 <div className="flex items-center gap-1.5 text-xs text-[var(--z-text-muted)]">
-                  <span>Duration:</span>
+                  <span>{t("Duration:")}</span>
                   <select
                     value={pollDuration}
                     onChange={(e) => setPollDuration(Number(e.target.value))}
                     className="bg-[var(--z-bg)] border border-[var(--z-border)] rounded-md px-2 py-1 text-xs text-[var(--z-text)] outline-none"
                   >
-                    <option value={6}>6 hours</option>
-                    <option value={24}>1 day</option>
-                    <option value={72}>3 days</option>
-                    <option value={168}>7 days</option>
+                    <option value={6}>{t("6 hours")}</option>
+                    <option value={24}>{t("1 day")}</option>
+                    <option value={72}>{t("3 days")}</option>
+                    <option value={168}>{t("7 days")}</option>
                   </select>
                 </div>
               </div>
@@ -403,12 +407,12 @@ export function PostComposer({
                 </span>
               </div>
               <p className="text-[var(--z-text)] line-clamp-3 leading-snug">
-                {quotedPost.content}
+                {tc(quotedPost.content)}
               </p>
               {quotedPost.mediaUrl && (
                 <img
                   src={quotedPost.mediaUrl}
-                  alt={quotedPost.mediaAlt || "Quoted media"}
+                  alt={quotedPost.mediaAlt || t("Quoted media")}
                   className="mt-2 rounded-xl max-h-36 w-full object-cover border border-[var(--z-border)]"
                 />
               )}
@@ -421,7 +425,7 @@ export function PostComposer({
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-semibold text-[var(--z-text)] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[var(--z-accent)]" />
-                  Camera Roll
+                  {t("Camera Roll")}
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -435,7 +439,7 @@ export function PostComposer({
                     type="button"
                     onClick={() => setShowGallery(false)}
                     className="text-[var(--z-text-muted)] hover:text-[var(--z-text)] cursor-pointer"
-                    aria-label="Close gallery"
+                    aria-label={t("Close gallery")}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -489,7 +493,7 @@ export function PostComposer({
           {!compact && !parentPostId && (
             <div className="mt-1 pb-2.5 border-b border-[var(--z-border)] flex items-center gap-1.5 text-[13px] font-semibold text-[var(--z-accent)]">
               <Globe className="w-3.5 h-3.5" />
-              <span>Everyone on Zeta can reply</span>
+              <span>{t("Everyone on Zeta can reply")}</span>
             </div>
           )}
 
@@ -513,8 +517,8 @@ export function PostComposer({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploading}
-                title="Upload image"
-                aria-label="Upload image"
+                title={t("Upload image")}
+                aria-label={t("Upload image")}
                 className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] transition cursor-pointer disabled:opacity-50"
               >
                 {uploading ? (
@@ -529,8 +533,8 @@ export function PostComposer({
                   setShowGallery((v) => !v);
                   setShowEmojis(false);
                 }}
-                title="Camera roll"
-                aria-label="Camera roll"
+                title={t("Camera roll")}
+                aria-label={t("Camera roll")}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
                   showGallery
                     ? "bg-[var(--z-accent-soft)] text-[var(--z-accent)]"
@@ -549,8 +553,8 @@ export function PostComposer({
                       setShowGallery(false);
                     }
                   }}
-                  title="Add poll"
-                  aria-label="Add poll"
+                  title={t("Add poll")}
+                  aria-label={t("Add poll")}
                   className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
                     showPoll
                       ? "bg-[var(--z-accent-soft)] text-[var(--z-accent)]"
@@ -566,8 +570,8 @@ export function PostComposer({
                   setShowEmojis((v) => !v);
                   setShowGallery(false);
                 }}
-                title="Emoji"
-                aria-label="Insert emoji"
+                title={t("Emoji")}
+                aria-label={t("Insert emoji")}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer ${
                   showEmojis
                     ? "bg-[var(--z-accent-soft)] text-[var(--z-accent)]"
@@ -632,7 +636,7 @@ export function PostComposer({
                 className="px-4 py-1.5 min-h-[34px] rounded-full font-bold text-[14px] bg-[var(--z-accent)] text-[var(--z-accent-text)] hover:bg-[var(--z-accent-hover)] disabled:opacity-45 disabled:cursor-not-allowed transition cursor-pointer inline-flex items-center gap-1.5"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                {submitLabel}
+                {submitText}
               </button>
             </div>
           </div>

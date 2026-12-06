@@ -163,6 +163,5 @@ export type ActiveTab =
   | "bookmarks"
   | "zed"
   | "prime"
-  | "events"
   | "profile"
   | "post";
