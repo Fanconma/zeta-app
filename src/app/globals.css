@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="oled"] {
+  --z-bg: #000000;
+  --z-bg-translucent: rgba(0, 0, 0, 0.78);
+  --z-surface: #16181c;
+  --z-surface-elevated: #1c1f24;
+  --z-hover: rgba(231, 233, 234, 0.06);
+  --z-hover-strong: rgba(231, 233, 234, 0.11);
+  --z-border: #2f3336;
+  --z-text: #e7e9ea;
+  --z-text-muted: #71767b;
+  --z-inverse-bg: #eff3f4;
+  --z-inverse-text: #0f1419;
+  --z-accent: #00d1b2;
+  --z-accent-hover: #00b89c;
+  --z-accent-soft: rgba(0, 209, 178, 0.14);
+  --z-accent-text: #041512;
+  --z-like: #f91880;
+  --z-like-soft: rgba(249, 24, 128, 0.12);
+  --z-repost: #00ba7c;
+  --z-repost-soft: rgba(0, 186, 124, 0.12);
+  --z-danger: #f4212e;
+  --z-gold: #f59e0b;
+  --z-shadow: 0 8px 32px rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+html[data-theme="dim"] {
+  --z-bg: #15202b;
+  --z-bg-translucent: rgba(21, 32, 43, 0.82);
+  --z-surface: #1e2732;
+  --z-surface-elevated: #253341;
+  --z-hover: rgba(247, 249, 249, 0.06);
+  --z-hover-strong: rgba(247, 249, 249, 0.12);
+  --z-border: #38444d;
+  --z-text: #f7f9f9;
+  --z-text-muted: #8b98a5;
+  --z-inverse-bg: #eff3f4;
+  --z-inverse-text: #0f1419;
+  --z-accent: #00d1b2;
+  --z-accent-hover: #00b89c;
+  --z-accent-soft: rgba(0, 209, 178, 0.15);
+  --z-accent-text: #041512;
+  --z-like: #f91880;
+  --z-like-soft: rgba(249, 24, 128, 0.14);
+  --z-repost: #00ba7c;
+  --z-repost-soft: rgba(0, 186, 124, 0.14);
+  --z-danger: #f4212e;
+  --z-gold: #f59e0b;
+  --z-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --z-bg: #ffffff;
+  --z-bg-translucent: rgba(255, 255, 255, 0.85);
+  --z-surface: #f7f9f9;
+  --z-surface-elevated: #eff3f4;
+  --z-hover: rgba(15, 20, 25, 0.045);
+  --z-hover-strong: rgba(15, 20, 25, 0.09);
+  --z-border: #eff3f4;
+  --z-text: #0f1419;
+  --z-text-muted: #536471;
+  --z-inverse-bg: #0f1419;
+  --z-inverse-text: #ffffff;
+  --z-accent: #009e86;
+  --z-accent-hover: #00826e;
+  --z-accent-soft: rgba(0, 158, 134, 0.11);
+  --z-accent-text: #ffffff;
+  --z-like: #f91880;
+  --z-like-soft: rgba(249, 24, 128, 0.1);
+  --z-repost: #00ba7c;
+  --z-repost-soft: rgba(0, 186, 124, 0.1);
+  --z-danger: #f4212e;
+  --z-gold: #d97706;
+  --z-shadow: 0 12px 32px rgba(15, 20, 25, 0.16);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+html,
+body {
+  background-color: var(--z-bg);
+  color: var(--z-text);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Crisp custom scrollbars for in-game laptop viewport */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--z-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--z-text-muted);
+}
+
+@keyframes zeta-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-zeta-pop {
+  animation: zeta-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes zeta-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-zeta-in {
+  animation: zeta-fade-in 0.18s ease-out;
+}

@@ -1,0 +1,629 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { Check, Headphones, Mic, Send, X, Bot, BadgeCheck, Loader2 } from "lucide-react";
+import type { PublicUser, ThemeMode, TrendView } from "@/lib/types";
+import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
+
+function randomInt(max: number): number {
+  return Math.floor(Math.random() * max);
+}
+
+let idCounter = 0;
+function nextId(): number {
+  idCounter += 1;
+  return idCounter;
+}
+
+/* ------------------------------ Display ------------------------------ */
+
+const ACCENTS = [
+  { hex: "#00D1B2", text: "#041512" },
+  { hex: "#1D9BF0", text: "#FFFFFF" },
+  { hex: "#F91880", text: "#FFFFFF" },
+  { hex: "#7856FF", text: "#FFFFFF" },
+  { hex: "#FF7A00", text: "#FFFFFF" },
+  { hex: "#FFD400", text: "#0F1419" },
+];
+
+export function applyAccent(hex: string | null) {
+  const root = document.documentElement;
+  const found = ACCENTS.find((a) => a.hex === hex);
+  if (!found || found.hex === ACCENTS[0].hex) {
+    ["--z-accent", "--z-accent-hover", "--z-accent-soft", "--z-accent-text"].forEach((p) =>
+      root.style.removeProperty(p)
+    );
+    return;
+  }
+  root.style.setProperty("--z-accent", found.hex);
+  root.style.setProperty("--z-accent-hover", `color-mix(in srgb, ${found.hex} 86%, #000)`);
+  root.style.setProperty("--z-accent-soft", `color-mix(in srgb, ${found.hex} 15%, transparent)`);
+  root.style.setProperty("--z-accent-text", found.text);
+}
+
+export function SettingsModal({
+  theme,
+  onChangeTheme,
+  onClose,
+}: {
+  theme: ThemeMode;
+  onChangeTheme: (t: ThemeMode) => void;
+  onClose: () => void;
+}) {
+  const [accent, setAccent] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem("zeta_accent") || ACCENTS[0].hex;
+    } catch {
+      return ACCENTS[0].hex;
+    }
+  });
+
+  function chooseAccent(hex: string) {
+    setAccent(hex);
+    applyAccent(hex);
+    try {
+      window.localStorage.setItem("zeta_accent", hex);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  return (
+    <div onClick={onClose} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-[560px] rounded-2xl bg-[var(--z-bg)] border border-[var(--z-border)] p-6 sm:p-8 animate-zeta-in max-h-[92vh] overflow-y-auto"
+        style={{ boxShadow: "var(--z-shadow)" }}
+      >
+        <h2 className="text-[23px] font-extrabold text-center tracking-tight">Customize your view</h2>
+        <p className="text-[14px] text-[var(--z-text-muted)] text-center mt-1.5">
+          These settings affect all the Zeta accounts on this browser.
+        </p>
+
+        <div className="mt-5 rounded-2xl border border-[var(--z-border)] p-4 flex gap-3">
+          <div className="w-10 h-10 rounded-lg bg-[var(--z-accent)] text-[var(--z-accent-text)] flex items-center justify-center font-black shrink-0">
+            Z
+          </div>
+          <div className="text-[15px] leading-snug">
+            <span className="font-bold">Zeta</span> <VerifiedBadge type="gold" />{" "}
+            <span className="text-[var(--z-text-muted)]">@zeta · 12m</span>
+            <p className="mt-0.5">
+              At the heart of Zeta are short messages called posts, just like this one. They can include
+              photos, polls, and opinions nobody asked for, like{" "}
+              <span className="text-[var(--z-accent)]">#PotholeGate</span>.
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-6 mb-2 text-[13px] font-bold text-[var(--z-text-muted)]">Color</p>
+        <div className="rounded-2xl bg-[var(--z-surface)] p-3 flex items-center justify-around">
+          {ACCENTS.map((a) => (
+            <button
+              key={a.hex}
+              type="button"
+              onClick={() => chooseAccent(a.hex)}
+              aria-label={`Accent ${a.hex}`}
+              className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition"
+              style={{ backgroundColor: a.hex, color: a.text }}
+            >
+              {accent === a.hex && <Check className="w-5 h-5 stroke-[3]" />}
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-6 mb-2 text-[13px] font-bold text-[var(--z-text-muted)]">Background</p>
+        <div className="rounded-2xl bg-[var(--z-surface)] p-3 grid grid-cols-3 gap-2">
+          {(
+            [
+              { id: "light", label: "Default", bg: "#FFFFFF", fg: "#0F1419" },
+              { id: "dim", label: "Dim", bg: "#15202B", fg: "#F7F9F9" },
+              { id: "oled", label: "Lights out", bg: "#000000", fg: "#E7E9EA" },
+            ] as const
+          ).map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              onClick={() => onChangeTheme(o.id)}
+              style={{ backgroundColor: o.bg, color: o.fg }}
+              className={`h-14 rounded-md border-2 text-[14px] font-bold flex items-center justify-center gap-2 cursor-pointer ${
+                theme === o.id ? "border-[var(--z-accent)]" : "border-[var(--z-border)]"
+              }`}
+            >
+              <span
+                className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                  theme === o.id ? "bg-[var(--z-accent)] border-[var(--z-accent)]" : "border-current opacity-60"
+                }`}
+              >
+                {theme === o.id && <Check className="w-3 h-3 text-white stroke-[4]" />}
+              </span>
+              {o.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-6 py-2 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-[15px] hover:bg-[var(--z-accent-hover)] cursor-pointer"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------- Prime ------------------------------- */
+
+const PRIME_PERKS = [
+  ["A teal checkmark", "So strangers know, at a glance, that you pay for this."],
+  ["Reply boost", "Your replies appear first, regardless of quality. Especially regardless of quality."],
+  ["Half the ads", "We doubled the ads first, so it works out the same. You are welcome."],
+  ["Longer posts", "Up to 4,000 characters. Nobody will read past 280, but the option is there."],
+  ["Early access to Zed", "Ask our assistant anything. It will answer with total confidence."],
+];
+
+export function PrimeView({
+  currentUser,
+  onToggle,
+  onRequireAuth,
+}: {
+  currentUser: PublicUser | null;
+  onToggle: () => Promise<void>;
+  onRequireAuth: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [plan, setPlan] = useState<"monthly" | "annual">("annual");
+  const subscribed = currentUser?.verifiedType === "teal";
+  const official = currentUser?.verifiedType === "gold";
+
+  return (
+    <div className="pb-16">
+      <div
+        className="sticky top-0 z-20 px-4 h-[53px] flex items-center border-b border-[var(--z-border)] backdrop-blur-md"
+        style={{ backgroundColor: "var(--z-bg-translucent)" }}
+      >
+        <h1 className="text-[19px] font-bold tracking-tight">Prime</h1>
+      </div>
+
+      <div className="px-6 pt-10 pb-6 text-center bg-gradient-to-b from-[var(--z-accent-soft)] to-transparent">
+        <BadgeCheck className="w-14 h-14 mx-auto text-[var(--z-accent)]" />
+        <h2 className="mt-3 text-[30px] font-black tracking-tight leading-tight">
+          {subscribed ? "You are Prime" : "Upgrade to Prime"}
+        </h2>
+        <p className="mt-2 text-[15px] text-[var(--z-text-muted)] max-w-sm mx-auto">
+          {subscribed
+            ? "Your checkmark is live. People in Galrton now take you 4% more seriously."
+            : "Enjoy an enhanced experience, exclusive tools, and the quiet confidence of a small teal badge."}
+        </p>
+
+        {!subscribed && !official && (
+          <div className="mt-5 inline-flex p-1 rounded-full bg-[var(--z-surface)] border border-[var(--z-border)] text-[13px] font-bold">
+            {(["annual", "monthly"] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPlan(p)}
+                className={`px-4 py-1.5 rounded-full cursor-pointer capitalize ${
+                  plan === p ? "bg-[var(--z-inverse-bg)] text-[var(--z-inverse-text)]" : "text-[var(--z-text-muted)]"
+                }`}
+              >
+                {p}
+                {p === "annual" && <span className="ml-1.5 text-[var(--z-repost)]">Save 12%</span>}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="px-4">
+        <div className="rounded-2xl border border-[var(--z-border)] bg-[var(--z-surface)] p-5">
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="text-[17px] font-bold">Prime</p>
+              <p className="mt-1">
+                <span className="text-[34px] font-black tabular-nums">{plan === "annual" ? "$7" : "$8"}</span>
+                <span className="text-[var(--z-text-muted)] text-[15px]"> / month</span>
+              </p>
+            </div>
+            {subscribed && (
+              <span className="px-2.5 py-1 rounded-full bg-[var(--z-accent-soft)] text-[var(--z-accent)] text-[12px] font-bold">
+                Active
+              </span>
+            )}
+          </div>
+          <ul className="mt-4 space-y-3">
+            {PRIME_PERKS.map(([title, desc]) => (
+              <li key={title} className="flex gap-3">
+                <Check className="w-5 h-5 text-[var(--z-accent)] shrink-0 mt-0.5 stroke-[2.6]" />
+                <div>
+                  <p className="text-[15px] font-bold leading-5">{title}</p>
+                  <p className="text-[13px] text-[var(--z-text-muted)] leading-snug">{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {official ? (
+            <p className="mt-5 text-[14px] text-[var(--z-text-muted)]">
+              Official organization accounts are already verified.
+            </p>
+          ) : (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={async () => {
+                if (!currentUser) return onRequireAuth();
+                setBusy(true);
+                await onToggle();
+                setBusy(false);
+              }}
+              className={`mt-5 w-full h-11 rounded-full font-bold text-[15px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
+                subscribed
+                  ? "border border-[var(--z-border)] text-[var(--z-danger)] hover:bg-[var(--z-danger)]/10"
+                  : "bg-[var(--z-accent)] text-[var(--z-accent-text)] hover:bg-[var(--z-accent-hover)]"
+              }`}
+            >
+              {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+              {subscribed ? "Cancel subscription" : "Subscribe & pay"}
+            </button>
+          )}
+          <p className="mt-3 text-[12px] text-[var(--z-text-muted)] leading-snug">
+            By subscribing you agree to the Purchaser Terms. Subscriptions renew until cancelled, forgotten
+            about, or noticed on a bank statement.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------- Zed -------------------------------- */
+
+const ZED_RULES: [RegExp, string[]][] = [
+  [/rent|landlord|larry|apartment|lease|mold/i, ["Average rent in Galrton rose 19% this year. Larry Voss now charges extra if your bathroom mold learns to speak.", "I ran the numbers on your rent. Then I applied for a cardboard box behind Cluck & Go."]],
+  [/train|g-?line|transit|subway|late|delay|chicken/i, ["The G-Line is delayed because someone tried to cook a rotisserie chicken on the third rail. Estimated arrival: Tuesday.", "Fastest way across Galrton right now is walking. Second fastest is getting chased by Linda Mercer's SUV."]],
+  [/pothole|mayor|bell|council|city hall/i, ["The Dunmore Ave crater has swallowed four sedans and a FedEx truck. Mayor Bell is selling $45 commemorative T-shirts.", "City Council formed a $12M committee to study why nobody can afford groceries, then raised parking tickets to $400."]],
+  [/police|cop|pd|lemonade|bearcat|arrest/i, ["Galrton PD spent $42,000 in overtime to shut down an 8-year-old's lemonade stand. The Barbie Jeep was seized under civil asset forfeiture.", "Do not make eye contact with the patrol submarine."]],
+  [/cluck|chicken|food|eat|hungry|burger|nugget/i, ["Cluck & Go sells 14 Mystery Strips for $3.99. Do not ask what animal they came from. Do not ask for extra ranch.", "Copper Kettle Café has $6 sourdough, or Cluck & Go has $3.99 deep-fried regret. Choose your fighter."]],
+  [/karen|linda|hoa|watch|oakwood/i, ["Linda Mercer has 14 Ring cameras aimed at a public sidewalk and considers holding iced coffee 'probable cause.'", "Put your beige trash bin inside before 6:01 PM or Linda will notify Interpol."]],
+  [/signal|142|radio|dax|conspiracy|pigeon/i, ["Dax thinks Northgate pigeons have USB-C charging ports. Half of Galrton agrees; the other half works at the Pier St. Car Wash.", "142.88 MHz is either a shadow government frequency or Triple Foam Wax hour. Stay vigilant."]],
+  [/brad|galr|coin|crypto|invest|money|rich/i, ["$GALR is down 94% since Brad sold his grandma's mobility scooter. Brad calls this 'pre-moon consolidation.'", "Financial advice: do not buy a token from a man living inside an inflatable kayak behind Walmart."]],
+  [/void ?cola|flavor|berry|drink|soda/i, ["Midnight Berry legally had to stop calling itself 'battery acid.' Now it is 'Bold Midnight Mystery' and still strips chrome off bumpers.", "Doctors say nobody should drink VoidCola. VoidCola responded by cutting the price to 99 cents."]],
+  [/blackout|power|brownout|lights|harbor|raccoon/i, ["A raccoon chewed through a 1962 copper relay at Dock 14. Galrton Power says repairs cost $9M and somehow raised your water bill.", "Half the city is dark, except for an artisanal toast neon sign running on a diesel generator."]],
+  [/weather|rain|forecast|sun/i, ["Acid-tinged drizzle through Friday, followed by thick harbor fog that smells like Cluck & Go fryer oil."]],
+  [/coffee|cafe|croissant|nina/i, ["Copper Kettle Café, Lower Market. Do not ask Nina if the croissants are 'locally emotional.'"]],
+  [/park|ticket|car|ambulance/i, ["The Galrton Parking Authority just ticketed an ambulance with its sirens on. Move your bike immediately."]],
+  [/gym|chad|apex|workout/i, ["Apex Iron Gym recommends dry-scooping 600mg of caffeine before jury duty. Please do not take legal advice from Chad."]],
+  [/who are you|what are you|your name|zed/i, ["I am Zed. I read every post in Galrton so you do not have to, and frankly I want to move."]],
+  [/hello|hi\b|hey|sup/i, ["Hey. Watch out for potholes, meter maids, and Brad."]],
+  [/joke|funny|laugh/i, ["Mayor Bell's infrastructure budget."]],
+  [/love|date|lonely|friend/i, ["Your best chance of meeting someone in Galrton is being trapped on the G-Line next to the rotisserie chicken guy."]],
+];
+
+const ZED_FALLBACK = [
+  "I searched every post in Galrton and found 4,000 opinions and zero facts. So: probably.",
+  "Great question. I do not know, but I will say it confidently: yes.",
+  "My sources are 'vibes' and a thread Brad wrote at 3:47 AM. Proceed with caution.",
+  "I could answer that, but the Parking Authority is watching this chat.",
+];
+
+interface ZedMsg {
+  from: "me" | "zed";
+  text: string;
+}
+
+export function ZedView({ trends, currentUser }: { trends: TrendView[]; currentUser: PublicUser | null }) {
+  const [msgs, setMsgs] = useState<ZedMsg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [thinking, setThinking] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [msgs.length, thinking]);
+
+  function answer(q: string): string {
+    if (/trend|happening|news|today/i.test(q) && trends.length > 0) {
+      return `Right now Galrton is yelling about ${trends
+        .slice(0, 3)
+        .map((t) => t.tag)
+        .join(", ")}. I recommend reading none of it.`;
+    }
+    const rule = ZED_RULES.find(([re]) => re.test(q));
+    const pool = rule ? rule[1] : ZED_FALLBACK;
+    return pool[randomInt(pool.length)];
+  }
+
+  function ask(text: string) {
+    const q = text.trim();
+    if (!q || thinking) return;
+    setMsgs((m) => [...m, { from: "me", text: q }]);
+    setDraft("");
+    setThinking(true);
+    window.setTimeout(() => {
+      setMsgs((m) => [...m, { from: "zed", text: answer(q) }]);
+      setThinking(false);
+    }, 700 + randomInt(900));
+  }
+
+  return (
+    <div className="flex flex-col h-[calc(100dvh-56px)] sm:h-screen">
+      <div className="px-4 h-[53px] flex items-center gap-2 border-b border-[var(--z-border)] shrink-0">
+        <Bot className="w-5 h-5 text-[var(--z-accent)]" />
+        <h1 className="text-[19px] font-bold tracking-tight">Zed</h1>
+        <span className="px-1.5 py-0.5 rounded bg-[var(--z-surface-elevated)] text-[10px] font-bold text-[var(--z-text-muted)]">
+          BETA
+        </span>
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-4 py-5 space-y-3">
+        {msgs.length === 0 && (
+          <div className="pt-10 text-center">
+            <Bot className="w-12 h-12 mx-auto text-[var(--z-accent)]" />
+            <h2 className="mt-3 text-[26px] font-black tracking-tight">
+              {currentUser ? `Evening, ${currentUser.displayName.split(" ")[0]}.` : "Ask Zed."}
+            </h2>
+            <p className="text-[14px] text-[var(--z-text-muted)] mt-1">
+              Answers pulled from everything Galrton is posting. Accuracy not included.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-md mx-auto">
+              {[
+                "What is trending today?",
+                "Is the G-Line running?",
+                "Should I buy $GALR?",
+                "What is the 142.88 signal?",
+                "Why is my rent going up?",
+                "What flavor is Midnight Berry?",
+              ].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => ask(s)}
+                  className="px-3.5 py-2 rounded-full border border-[var(--z-border)] hover:bg-[var(--z-hover-strong)] text-[13px] font-medium cursor-pointer"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {msgs.map((m, i) => (
+          <div key={i} className={`flex ${m.from === "me" ? "justify-end" : "justify-start"}`}>
+            <div
+              className={`max-w-[82%] px-4 py-2.5 text-[15px] leading-snug ${
+                m.from === "me"
+                  ? "rounded-2xl rounded-br-sm bg-[var(--z-surface-elevated)]"
+                  : "rounded-2xl rounded-bl-sm border border-[var(--z-border)]"
+              }`}
+            >
+              {m.text}
+            </div>
+          </div>
+        ))}
+        {thinking && (
+          <div className="flex gap-1 px-4 py-3 w-fit rounded-2xl border border-[var(--z-border)]">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className="w-1.5 h-1.5 rounded-full bg-[var(--z-text-muted)] animate-bounce"
+                style={{ animationDelay: `${i * 120}ms` }}
+              />
+            ))}
+          </div>
+        )}
+        <div ref={endRef} />
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          ask(draft);
+        }}
+        className="p-3 border-t border-[var(--z-border)] shrink-0"
+      >
+        <div className="flex items-center gap-2 rounded-full bg-[var(--z-surface)] border border-[var(--z-border)] focus-within:border-[var(--z-accent)] pl-4 pr-1.5 py-1">
+          <input
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder="Ask anything"
+            className="flex-1 bg-transparent outline-none text-[15px] py-1.5 placeholder:text-[var(--z-text-muted)]"
+          />
+          <button
+            type="submit"
+            disabled={!draft.trim() || thinking}
+            aria-label="Send"
+            className="w-8 h-8 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] flex items-center justify-center disabled:opacity-40 cursor-pointer"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+/* ----------------------------- Live rooms ----------------------------- */
+
+export interface LiveRoom {
+  id: string;
+  title: string;
+  host: [handle: string, name: string, accent: string];
+  speakers: [handle: string, name: string, accent: string][];
+  listeners: number;
+  script: [speaker: string, line: string][];
+}
+
+export const LIVE_ROOMS: LiveRoom[] = [
+  {
+    id: "council",
+    title: "City Hall Town Hall: Lemonade Stands & Potholes",
+    host: ["mayor_bell", "Mayor Douglas Bell", "#2563EB"],
+    speakers: [["galrton_pd", "Galrton PD", "#1D4ED8"], ["the_grater", "The Galrton Grater", "#E11D48"], ["larry_voss", "Larry Voss", "#78716C"]],
+    listeners: 3412,
+    script: [
+      ["Mayor Douglas Bell", "First of all, the Dunmore Ave crater is a heritage depression, not a pothole."],
+      ["Galrton PD", "And our two BearCats safely neutralized the 8-year-old's pitcher of Country Time."],
+      ["The Galrton Grater", "Mayor, did your brother-in-law win the $45 pothole T-shirt contract without a bid?"],
+      ["Mayor Douglas Bell", "It was a blind bid! I closed my eyes while handing him the check!"],
+      ["Larry Voss", "Any chance we can charge rent to the FedEx truck stuck inside the crater?"],
+      ["Galrton PD", "Wait, we just ticketed that FedEx truck for double parking."],
+      ["The Galrton Grater", "Galrton civic governance at peak efficiency."],
+    ],
+  },
+  {
+    id: "hoa",
+    title: "OAKWOOD EMERGENCY: Who Walked Past My Driveway?!",
+    host: ["karen_hoa", "Linda Mercer", "#DB2777"],
+    speakers: [["gal_parking", "Galrton Parking Authority", "#475569"], ["cluck_shack", "Cluck & Go", "#EA580C"], ["brad_hustles", "Brad Kessler", "#EAB308"]],
+    listeners: 1894,
+    script: [
+      ["Linda Mercer", "HE WAS HOLDING TWO ICED COFFEES IN BROAD DAYLIGHT!! PROBABLE CAUSE!!"],
+      ["Galrton Parking Authority", "Did he have a bike? We can boot a bicycle if you want."],
+      ["Cluck & Go", "Ma'am this is a courier delivering drinks. Please touch grass."],
+      ["Linda Mercer", "MY HOA BYLAWS SPECIFICALLY BAN 'UNAUTHORIZED GRASS TOUCHING' AFTER 5 PM!!"],
+      ["Brad Kessler", "Linda, love the protective energy. Have you considered locking Oakwood Estates onto the $GALR blockchain?"],
+      ["Linda Mercer", "WHO LET BRAD IN THIS SPACE?! I'M CALLING THE SHERIFF!!"],
+    ],
+  },
+  {
+    id: "signal",
+    title: "Pigeons Aren't Real: 142.88 MHz Live Wiretap",
+    host: ["echo_zero", "Dax Halvorsen", "#EF4444"],
+    speakers: [["kora_tech", "Kora Chen", "#0EA5E9"], ["luna_day", "Luna Day", "#A855F7"], ["voidcola", "VoidCola", "#8B5CF6"]],
+    listeners: 967,
+    script: [
+      ["Dax Halvorsen", "Everyone quiet. There. Three pigeons just blinked in Morse code."],
+      ["Kora Chen", "Dax, that's the Pier St. Car Wash vacuum chime."],
+      ["Dax Halvorsen", "Why would a car wash have Triple Foam Wax at 3 AM, Kora?! THINK!!"],
+      ["Luna Day", "I actually charged those pigeons with quartz water yesterday so they're harmless."],
+      ["VoidCola", "Do pigeons drink Midnight Berry? Asking for our R&D lab."],
+      ["Dax Halvorsen", "I am putting tinfoil over my router right now. Goodbye."],
+    ],
+  },
+];
+
+export function LiveRoomsCard({ onOpen }: { onOpen: (room: LiveRoom) => void }) {
+  return (
+    <section className="rounded-2xl border border-[var(--z-border)] bg-[var(--z-surface)] overflow-hidden">
+      <h2 className="px-4 pt-3 pb-2 text-[19px] font-extrabold tracking-tight">Live on Zeta</h2>
+      {LIVE_ROOMS.map((room) => (
+        <button
+          key={room.id}
+          type="button"
+          onClick={() => onOpen(room)}
+          className="w-full px-4 py-2.5 text-left hover:bg-[var(--z-hover)] transition flex items-start gap-3 cursor-pointer"
+        >
+          <UserAvatar handle={room.host[0]} displayName={room.host[1]} avatarUrl={null} accent={room.host[2]} size="sm" />
+          <div className="min-w-0">
+            <div className="text-[12px] text-[var(--z-text-muted)] flex items-center gap-1.5">
+              <span className="truncate">{room.host[1]} is hosting</span>
+            </div>
+            <div className="text-[14px] font-bold leading-snug line-clamp-2">{room.title}</div>
+            <div className="mt-0.5 text-[12px] text-[var(--z-accent)] font-semibold flex items-center gap-1.5 tabular-nums">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--z-like)] animate-pulse" />
+              LIVE · {room.listeners.toLocaleString()} listening
+            </div>
+          </div>
+        </button>
+      ))}
+      <div className="h-2" />
+    </section>
+  );
+}
+
+export function LiveRoomModal({ room, onClose }: { room: LiveRoom; onClose: () => void }) {
+  const [shown, setShown] = useState(1);
+  const [listeners, setListeners] = useState(room.listeners);
+  const [reactions, setReactions] = useState<{ id: number; emoji: string }[]>([]);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      setShown((n) => n + 1);
+      setListeners((n) => Math.max(1, n + randomInt(9) - 3));
+    }, 2600);
+    return () => window.clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    boxRef.current?.scrollTo({ top: boxRef.current.scrollHeight, behavior: "smooth" });
+  }, [shown]);
+
+  const lines = Array.from({ length: shown }, (_, i) => room.script[i % room.script.length]);
+  const speaking = lines[lines.length - 1][0];
+  const people = [room.host, ...room.speakers];
+
+  function react(emoji: string) {
+    const id = nextId();
+    setReactions((r) => [...r, { id, emoji }]);
+    window.setTimeout(() => setReactions((r) => r.filter((x) => x.id !== id)), 1600);
+  }
+
+  return (
+    <div onClick={onClose} className="fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center sm:p-4">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 text-white animate-zeta-in overflow-hidden"
+        style={{ background: "linear-gradient(160deg, #4c1d95 0%, #1e1b4b 55%, #0f172a 100%)" }}
+      >
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white/15 text-[11px] font-extrabold tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse" /> LIVE
+          </span>
+          <button type="button" onClick={onClose} aria-label="Close" className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center cursor-pointer">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <h2 className="mt-3 text-[21px] font-extrabold leading-tight">{room.title}</h2>
+        <p className="mt-1 text-[13px] text-white/70 flex items-center gap-1.5 tabular-nums">
+          <Headphones className="w-3.5 h-3.5" /> {listeners.toLocaleString()} listening
+        </p>
+
+        <div className="mt-5 grid grid-cols-4 gap-3">
+          {people.map((p, i) => (
+            <div key={p[0]} className="flex flex-col items-center text-center">
+              <div className={`rounded-full p-0.5 ${speaking === p[1] ? "ring-2 ring-emerald-300" : ""}`}>
+                <UserAvatar handle={p[0]} displayName={p[1]} avatarUrl={null} accent={p[2]} size="lg" />
+              </div>
+              <span className="mt-1.5 text-[11px] font-semibold leading-tight line-clamp-2">{p[1]}</span>
+              <span className="text-[10px] text-white/60 flex items-center gap-0.5">
+                <Mic className="w-2.5 h-2.5" /> {i === 0 ? "Host" : "Speaker"}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div ref={boxRef} className="mt-5 h-36 overflow-y-auto rounded-2xl bg-black/30 p-3 space-y-2 text-[13px] leading-snug">
+          {lines.map(([who, line], i) => (
+            <p key={i}>
+              <span className="font-bold text-emerald-300">{who}: </span>
+              {line}
+            </p>
+          ))}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between">
+          <div className="flex gap-1.5">
+            {["💯", "😂", "👏", "😬", "💜"].map((e) => (
+              <button key={e} type="button" onClick={() => react(e)} className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[17px] cursor-pointer">
+                {e}
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={onClose} className="px-4 h-9 rounded-full bg-white/10 hover:bg-white/20 text-rose-300 font-bold text-[13px] cursor-pointer">
+            Leave
+          </button>
+        </div>
+
+        {reactions.map((r) => (
+          <span key={r.id} className="absolute bottom-16 left-10 text-3xl animate-bounce pointer-events-none">
+            {r.emoji}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
