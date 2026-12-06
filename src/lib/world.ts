@@ -39,6 +39,23 @@ export const AMBIENT_POSTS: AmbientPost[] = [
   { handle: "nina_bakes", content: "Guy just asked if we have 'gluten-free, yeast-free, joy-free brioche.' I handed him a damp napkin and charged him $8. He loved it.", media: "/images/post-cafe.png", alt: "Freshly baked pastry and latte on slate counter" },
   { handle: "echo_zero", content: "142.88 MHz just pinged again. Four pigeons outside my window blinked IN UNISON. Do NOT tell me it's the car wash. #Signal09", media: "/images/post-antenna.png", alt: "Rooftop radio array glowing in evening fog", note: "Pier St. Car Wash runs a 24-hour automated wash cycle." },
   { handle: "pixel_drifter", content: "Watched a luxury condo developer tear down a 90-year-old jazz club to build 'The Lofts at Nowhere' starting at $3,400/mo. Lovely city we got here.", media: "/images/post-skyline.png", alt: "Rainy Galrton skyline reflected on wet asphalt" },
+  // New character ambient posts
+  { handle: "dr_melendez", content: "ER update: 14 patients from 'tasting colors' after Midnight Berry, 3 from the Dunmore crater, 1 from a rotisserie chicken on the G-Line. St. Jude's now charges a 'Galrton Surcharge.' Please stop." },
+  { handle: "dr_melendez", content: "To the man who tried to pay his ER bill in $GALR: sir, this is a hospital, not a casino. The bill is $4,200. I will accept cash, card, or a really good story." },
+  { handle: "galrton_fire", content: "SAFETY REMINDER: Do not microwave food on the G-Line third rail. Do not store gasoline in your apartment. Do not let your raccoon near Dock 14. We are tired." },
+  { handle: "galrton_fire", content: "Station 7 has officially adopted Gerald the raccoon as our mascot. He has a tiny helmet. He has not been issued a badge. He does not need one." },
+  { handle: "taxi_tony", content: "GalrtonGo app drivers are stealing my fares by charging $2 for a ride across town. TWO DOLLARS. I charge $18 and throw in a story about my cousin. The story is worth at least $5." },
+  { handle: "taxi_tony", content: "Picked up a guy at Central Plaza who asked me to drive him to 'where the submarine is.' I drove him to Dock 14. He said 'yep, that's a submarine.' Paid cash. Best fare all week." },
+  { handle: "chef_marco", content: "My meatballs have never been recalled. Not once. Not even when that health inspector tried to shut me down for 'suspiciously good flavor.' Marco's: still safe, still delicious." },
+  { handle: "chef_marco", content: "Gerald the raccoon tried to steal a meatball from my truck. I respect the hustle. I gave it a meatball. It is now my unofficial mascot. His name is Gerald." },
+  { handle: "prof_kim", content: "I ran the numbers on the Bell Bridge Fund. The bridge has a 0% completion rate, a 100% fundraising rate, and a 400% nephew employment rate. This is the most efficient project in Galrton history." },
+  { handle: "prof_kim", content: "My students asked me to explain Galrton's economy. I showed them the $12M grocery study, the $18M submarine, and the $2.4M imaginary bridge. They all dropped the class." },
+  { handle: "sister_mary", content: "Trinity Chapel's food bank needs volunteers Saturday. We have soup, bread, and Nina's leftover cardamom knots. The soup is not from Cluck & Go. It is actual soup." },
+  { handle: "sister_mary", content: "I have added the submarine to my prayer list. I do not know what it is for, but I pray it is not for 'lakefront noise complaints.' Trinity Chapel, Sundays at 10." },
+  { handle: "repo_ron", content: "Reminder: I repo cars, couches, and one (1) inflatable kayak behind Walmart. If you owe $GALR to Brad, I am coming for your kayak. I always knock first. Legally required." },
+  { handle: "repo_ron", content: "I have been asked to repo the submarine. I cannot. It is a submarine. I repo cars and couches. The submarine is above my pay grade. Also, it is underwater." },
+  { handle: "harbor_watch", content: "The Harbor Authority categorically denies any knowledge of a submarine, a second submarine, or the submarine-shaped object visible from the Old Pier ferry. The fog is natural." },
+  { handle: "harbor_watch", content: "Harbor fog advisory: thick fog through Friday. Visibility is 50 feet. If you see a submarine-shaped object in the fog, you did not. The fog is natural." },
 ];
 
 const GENERIC_REPLIES = [
@@ -133,6 +150,46 @@ export const PERSONA_REPLIES: Record<string, string[]> = {
     "Can Channel 6 use this in our 11 PM fear-mongering montage? Reply YES.",
     "Developing story! Our chopper is circling a parked Kia right now.",
   ],
+  dr_melendez: [
+    "Sir, this is an ER, not a casino. Your $GALR is worth $0.004. The bill is $4,200.",
+    "I have seen things no human should see, mostly involving Cluck & Go and the G-Line.",
+    "If you are 'tasting colors' after Midnight Berry, come to St. Jude's. Bring the can.",
+  ],
+  galrton_fire: [
+    "We responded to the hum at Dock 14. It was a submarine. We are not allowed to discuss the submarine.",
+    "Station 7 has adopted Gerald the raccoon. He has a tiny helmet.",
+    "We have received 40 calls about the submarine. We cannot help. We are the Fire Department.",
+  ],
+  taxi_tony: [
+    "Cab #417. $18, includes a cousin story. Cash only, no $GALR.",
+    "I drove a guy to Dock 14 who said 'yep, that's a submarine.' Paid cash. Best fare all week.",
+    "GalrtonGo is $3.50. My cab is $18. I throw in the cousin story for free now.",
+  ],
+  chef_marco: [
+    "My meatballs have never been recalled. Not once. Marco's: still safe, still delicious.",
+    "Gerald the raccoon is now my mascot. He pays in stolen fries. We accept.",
+    "New special: the 'Bell Bridge' — a meatball sub that goes nowhere. $12. The bridge is free.",
+  ],
+  prof_kim: [
+    "I ran the numbers. The bridge has a 0% completion rate and a 400% nephew employment rate.",
+    "The raccoon trial is a perfect externalities case study. His legal fees are being paid by a bake sale.",
+    "My students dropped the class after I showed them Galrton's budget. I cannot blame them.",
+  ],
+  sister_mary: [
+    "I have prayed for the raccoon, the judge, and the public defender. Trinity Chapel bake sale Thursday.",
+    "I have added the submarine to my prayer list. Trinity Chapel, Sundays at 10.",
+    "The food bank serves 400 families. The city spent $12M studying hunger and $0 feeding people.",
+  ],
+  repo_ron: [
+    "I repo cars, couches, and one (1) inflatable kayak. If you owe $GALR, I am coming for your kayak.",
+    "I have been asked to repo the submarine. I cannot. It is a submarine.",
+    "Brad tried to pay me in $GALR. I took the kayak. It was worth more.",
+  ],
+  harbor_watch: [
+    "The Harbor Authority denies any knowledge of a submarine. The fog is natural.",
+    "Dock 14 is closed for 'fog maintenance.' The fog is natural. The maintenance is also natural.",
+    "Gerald is welcome at the docks. The submarine is not. The fog is natural.",
+  ],
 };
 
 export const PERSONA_DMS: Record<string, string[]> = {
@@ -209,6 +266,46 @@ export const PERSONA_DMS: Record<string, string[]> = {
   galrton_pulse: [
     "Got video of anything on fire? Channel 6 pays $25!",
     "Thanks for the tip. Sending our news chopper to hover over someone's backyard.",
+  ],
+  dr_melendez: [
+    "Sam, if you ever get hurt on a delivery, come to St. Jude's ER. I'll patch you up. Just don't pay in $GALR.",
+    "If you see Gerald the raccoon, tell him the ER is not a vet clinic. He keeps trying.",
+    "Night shift update: the ER is full, the coffee machine is broken, and someone just fought the crater. The crater won.",
+  ],
+  galrton_fire: [
+    "Station 7 here. If you see the submarine, call us. We can't help, but we can listen.",
+    "Also, if you see the submarine, don't call 911. Call us. We can't help, but we can commiserate.",
+    "Gerald has a tiny helmet. He is our mascot. He has not been issued a badge.",
+  ],
+  taxi_tony: [
+    "Sam, need a ride? Cab #417. $18, includes a cousin story. Cash only.",
+    "Sam, I drove Gerald the raccoon to the courthouse. He got out and walked in like he owned the place.",
+    "Sam, I have been driving Galrton for 22 years. I have never seen a submarine. I have seen the fog.",
+  ],
+  chef_marco: [
+    "Sam, Marco's Midnight Meatballs. Free meatball sub for couriers. Swing by the Harbor truck.",
+    "Sam, Gerald the raccoon is now my mascot. He pays in stolen fries. We accept.",
+    "Sam, new special: the 'Submarine Special' — a meatball sub so big it needs its own dock permit. $12.",
+  ],
+  prof_kim: [
+    "Sam, I'm doing a study on Galrton's gig economy. Can I interview you? I'll pay in coffee, not $GALR.",
+    "Sam, the raccoon trial is a perfect externalities case study. I'm writing it up.",
+    "Sam, my students dropped the class after I showed them Galrton's budget. I cannot blame them.",
+  ],
+  sister_mary: [
+    "Sam, Trinity Chapel food bank needs volunteers Saturday. Nina's cardamom knots will be there.",
+    "Sam, the bake sale raised $3,200 for Gerald's defense. Justice is served.",
+    "Sam, I have blessed Gerald. He is a sanctified raccoon. The meatball is also blessed.",
+  ],
+  repo_ron: [
+    "Sam, if Brad tries to pay you in $GALR, call me. I'll repo his kayak. Again.",
+    "Sam, I repo'd Brad's kayak. He tried to pay in $GALR. I took the kayak.",
+    "Sam, I have been asked to repo the submarine. I cannot. It is a submarine.",
+  ],
+  harbor_watch: [
+    "Harbor Authority here. If you deliver near Dock 14, don't look at the water. The fog is natural.",
+    "Sam, the submarine has returned to strategic submersion. The fog is natural.",
+    "Sam, Gerald is welcome at the docks. The submarine is not. The fog is natural.",
   ],
 };
 

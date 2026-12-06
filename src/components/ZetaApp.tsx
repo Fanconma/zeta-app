@@ -28,6 +28,7 @@ import {
   Bot,
   BadgeCheck,
   CircleEllipsis,
+  Calendar,
 } from "lucide-react";
 import type {
   ActiveTab,
@@ -49,6 +50,8 @@ import { ProfileView, type ProfileTab } from "./ProfileView";
 import { ExploreView } from "./ExploreView";
 import { NotificationsView } from "./NotificationsView";
 import { MessagesView } from "./MessagesView";
+import { EventsView } from "./EventsView";
+import { CityAlertBar } from "./CityAlertBar";
 import {
   AuthModal,
   ConnectionsModal,
@@ -456,7 +459,7 @@ export function ZetaApp({
         void fetchDirectoryAndMedia();
       } else if (
         tabParam &&
-        ["home", "explore", "notifications", "messages", "bookmarks", "zed", "prime"].includes(
+        ["home", "explore", "notifications", "messages", "bookmarks", "zed", "prime", "events"].includes(
           tabParam
         )
       ) {
@@ -1299,6 +1302,7 @@ export function ZetaApp({
         ? `https://zeta.net/messages/${activeDmHandle}`
         : "https://zeta.net/messages";
     if (activeTab === "bookmarks") return "https://zeta.net/i/bookmarks";
+    if (activeTab === "events") return "https://zeta.net/events";
     return "https://zeta.net/home";
   }, [activeTab, profileHandle, activePostId, threadPost?.author.handle, searchQuery, activeDmHandle]);
 
@@ -1318,6 +1322,7 @@ export function ZetaApp({
     },
     { id: "messages", label: "Messages", icon: Mail, badge: unread.messages },
     { id: "zed", label: "Zed", icon: Bot },
+    { id: "events", label: "Events", icon: Calendar },
     { id: "bookmarks", label: "Bookmarks", icon: Bookmark },
     { id: "prime", label: "Prime", icon: BadgeCheck },
     { id: "profile", label: "Profile", icon: User },
@@ -1649,6 +1654,9 @@ export function ZetaApp({
                 })}
               </div>
 
+              {/* Galrton emergency alerts */}
+              <CityAlertBar />
+
               {/* Inline Composer */}
               <div className="hidden sm:block">
                 <PostComposer
@@ -1894,6 +1902,9 @@ export function ZetaApp({
 
           {/* ZED */}
           {activeTab === "zed" && <ZedView trends={trends} currentUser={currentUser} />}
+
+          {/* EVENTS */}
+          {activeTab === "events" && <EventsView />}
 
           {/* PRIME */}
           {activeTab === "prime" && (
@@ -2208,6 +2219,7 @@ export function ZetaApp({
             { id: "explore", icon: Search },
             { id: "notifications", icon: Bell, badge: unread.notifications },
             { id: "messages", icon: Mail, badge: unread.messages },
+            { id: "events", icon: Calendar },
             { id: "bookmarks", icon: Bookmark },
           ] as const
         ).map((item) => {

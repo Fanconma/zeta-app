@@ -6,6 +6,7 @@ import type { PostView, PublicUser, TrendView } from "@/lib/types";
 import { formatCompactNumber } from "@/lib/format";
 import { PostCard, type PostActionHandlers } from "./PostCard";
 import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
+import { CityHallView } from "./CityHallView";
 
 export function ExploreView({
   query,
@@ -34,7 +35,7 @@ export function ExploreView({
   onSelectTrend: (tag: string) => void;
   onClearSearch: () => void;
 }) {
-  const [browseTab, setBrowseTab] = useState<"trending" | "people" | "media">(
+  const [browseTab, setBrowseTab] = useState<"trending" | "people" | "media" | "city">(
     "trending"
   );
   const [searchTab, setSearchTab] = useState<"posts" | "people" | "media">(
@@ -124,6 +125,7 @@ export function ExploreView({
                   { id: "trending", label: "Trending" },
                   { id: "people", label: "Directory" },
                   { id: "media", label: "Media" },
+                  { id: "city", label: "City" },
                 ] as const
               ).map((t) => {
                 const active = browseTab === t.id;
@@ -308,6 +310,8 @@ export function ExploreView({
             />
           ))}
         </div>
+      ) : browseTab === "city" ? (
+        <CityHallView onSelectUser={handlers.onSelectUser} />
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-0.5 p-0.5">
           {mediaPosts.map((p) => (

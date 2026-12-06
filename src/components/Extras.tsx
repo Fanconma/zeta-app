@@ -301,6 +301,21 @@ const ZED_RULES: [RegExp, string[]][] = [
   [/hello|hi\b|hey|sup/i, ["Hey. Watch out for potholes, meter maids, and Brad."]],
   [/joke|funny|laugh/i, ["Mayor Bell's infrastructure budget."]],
   [/love|date|lonely|friend/i, ["Your best chance of meeting someone in Galrton is being trapped on the G-Line next to the rotisserie chicken guy."]],
+  // New storyline rules
+  [/submarine|subgate|sub\b/i, ["Galrton PD's $18M submarine is 'strategically submerged' under Dock 14. The Harbor Authority denies any knowledge of a submarine. The fog is natural.", "Dax measured a 38 Hz hum at Dock 14. Submarines hum at 38 Hz. Pigeons do NOT hum at 38 Hz."]],
+  [/raccoon|gerald|trial/i, ["Gerald the raccoon stands trial Thursday for causing the #HarborBlackout. His legal fees are being paid by a Trinity Chapel bake sale. He declined to comment.", "Gerald has been acquitted. He celebrated by stealing a meatball. Marco's Midnight Meatballs now serves the 'Gerald Special.'"]],
+  [/midnight berry|recall|tasting colors|humming teeth/i, ["VoidCola Midnight Berry was recalled after 340 residents reported 'tasting colors.' VoidCola calls it 'rebranded as a sensory experience.'", "St. Jude's ER now has a 'Midnight Berry Wing.' It is just a regular wing, but there is a sign. The sign cost $400."]],
+  [/bell bridge|bridge fund|imaginary bridge/i, ["Mayor Bell's $2.4M Bell Bridge Fund is for a bridge that does not exist, over a river that does not exist, to a neighborhood that does not exist. The treasurer is the Mayor's nephew.", "Prof. Kim ran the numbers: 0% completion rate, 100% fundraising rate, 400% nephew employment rate."]],
+  [/fire department|fire dept|station 7/i, ["Galrton Fire Dept. responded to the lemonade stand in 4 minutes. PD arrived 22 minutes later with two BearCats. The Fire Dept. has adopted Gerald the raccoon as their mascot.", "Station 7 responded to a 'suspicious hum' at Dock 14. It was a submarine. They are not allowed to discuss the submarine."]],
+  [/taxi|tony|cab|galrtongo/i, ["Tony's cab #417 charges $18 and includes a cousin story. GalrtonGo charges $3.50 and includes silence. Market forces are beautiful.", "Tony drove a guy to Dock 14 who said 'yep, that's a submarine.' Paid cash. Best fare all week."]],
+  [/marco|meatball|food truck/i, ["Marco's Midnight Meatballs has never been recalled. Not once. The 'Gerald Special' is $10. Gerald gets a free one every Friday.", "Marco's is now open until 4 AM. Gerald the raccoon is a regular. He pays in stolen fries."]],
+  [/prof kim|professor|economics|university/i, ["Prof. Kim studies why Galrton spends $18M on submarines and $0 on crosswalks. Her students dropped the class after seeing the budget.", "Prof. Kim ran the numbers on the Bell Bridge Fund. She is not legally allowed to explain the difference between a pyramid scheme and a bridge scheme."]],
+  [/sister mary|trinity chapel|church|pray/i, ["Sister Mary prays for Galrton daily. Mostly about the parking tickets, the potholes, and Linda's Ring cameras.", "Trinity Chapel's food bank serves 400 families a week. The city spent $12M studying hunger and $0 feeding people."]],
+  [/repo|ron|bail bond|repossess/i, ["Ron Delaney repos cars, couches, and one (1) inflatable kayak. He has been asked to repo the submarine. He cannot. It is a submarine.", "Ron bonded out a guy who tried to pay his bail in $GALR. The judge laughed for 10 minutes."]],
+  [/harbor authority|harbor watch|dock 14|fog/i, ["The Harbor Authority denies any knowledge of a submarine. The fog is natural. Dock 14 is closed for 'fog maintenance.'", "Gerald is welcome at the docks. The submarine is not. The fog is natural."]],
+  [/dr melendez|st jude|hospital|er\b/i, ["Dr. Rosa Melendez is an ER attending at St. Jude's. She has seen things no human should see, mostly involving Cluck & Go and the G-Line.", "St. Jude's now has a 'Midnight Berry Wing.' The sign cost $400. The Mayor approved the budget."]],
+  [/old pier|harbor luxe|developer|saveoldpier/i, ["A developer bought the Old Pier warehouse for 'Harbor Luxe Lofts' starting at $3,800/mo. The 'affordable housing' plan is a single unit at $2,900/mo.", "Prof. Kim says the Harbor Luxe Lofts will raise nearby rents 22% and displace 300 residents."]],
+  [/food bank|galrtoncares|volunteer/i, ["Trinity Chapel's food bank serves 400 families a week. The city spent $12M studying hunger and $0 feeding people.", "Nina donates 50 cardamom knots. Marco donates 100 meatballs. Gerald donates 3 stolen fries."]],
 ];
 
 const ZED_FALLBACK = [
@@ -377,6 +392,10 @@ export function ZedView({ trends, currentUser }: { trends: TrendView[]; currentU
                 "What is the 142.88 signal?",
                 "Why is my rent going up?",
                 "What flavor is Midnight Berry?",
+                "What is #SubGate?",
+                "Is Gerald the raccoon guilty?",
+                "Is the Bell Bridge real?",
+                "Where do I get late-night food?",
               ].map((s) => (
                 <button
                   key={s}
@@ -501,6 +520,40 @@ export const LIVE_ROOMS: LiveRoom[] = [
       ["Luna Day", "I actually charged those pigeons with quartz water yesterday so they're harmless."],
       ["VoidCola", "Do pigeons drink Midnight Berry? Asking for our R&D lab."],
       ["Dax Halvorsen", "I am putting tinfoil over my router right now. Goodbye."],
+    ],
+  },
+  {
+    id: "subgate",
+    title: "SubGate: Where Is The Submarine? Live Investigation",
+    host: ["echo_zero", "Dax Halvorsen", "#EF4444"],
+    speakers: [["harbor_watch", "Galrton Harbor Authority", "#0284C7"], ["galrton_fire", "Galrton Fire Dept.", "#DC2626"], ["prof_kim", "Prof. Grace Kim", "#6366F1"]],
+    listeners: 2847,
+    script: [
+      ["Dax Halvorsen", "I measured a 38 Hz hum at Dock 14. Submarines hum at 38 Hz."],
+      ["Galrton Harbor Authority", "The Harbor Authority denies any knowledge of a submarine. The fog is natural."],
+      ["Galrton Fire Dept.", "We responded to the hum. It was a submarine. We are not allowed to discuss the submarine."],
+      ["Prof. Grace Kim", "The submarine cost $18M. The pothole repair budget is $200K. I rest my case."],
+      ["Dax Halvorsen", "The pigeons were silent. THE PIGEONS WERE SILENT."],
+      ["Galrton Harbor Authority", "Dock 14 is closed for 'fog maintenance.' The fog is natural."],
+      ["Galrton Fire Dept.", "We have received 40 calls about the submarine. We cannot help. We are the Fire Department."],
+      ["Prof. Grace Kim", "This is a perfect case study in government waste. The submarine is strategic. The budget is not."],
+    ],
+  },
+  {
+    id: "raccoontrial",
+    title: "Gerald The Raccoon: Trial Coverage & Bake Sale",
+    host: ["sister_mary", "Sister Mary", "#F8FAFC"],
+    speakers: [["chef_marco", "Marco Rossi", "#B45309"], ["galrton_fire", "Galrton Fire Dept.", "#DC2626"], ["taxi_tony", "Tony Marino", "#FACC15"]],
+    listeners: 1934,
+    script: [
+      ["Sister Mary", "Welcome to Trinity Chapel's live coverage of Gerald's trial. The bake sale raised $3,200."],
+      ["Marco Rossi", "Gerald is a good raccoon. He pays in stolen fries. I have testified on his behalf."],
+      ["Galrton Fire Dept.", "Station 7 has adopted Gerald as our mascot. He has a tiny helmet."],
+      ["Tony Marino", "A raccoon got in my cab at 2 AM and refused to pay. Most respectful passenger all week."],
+      ["Sister Mary", "I have prayed for Gerald, the judge, and the public defender. Justice is served."],
+      ["Marco Rossi", "Gerald has been acquitted. He celebrated by stealing a meatball."],
+      ["Galrton Fire Dept.", "Gerald has a tiny helmet. He has not been issued a badge. He does not need one."],
+      ["Tony Marino", "I drove Gerald to the courthouse. He got out and walked in like he owned the place."],
     ],
   },
 ];
