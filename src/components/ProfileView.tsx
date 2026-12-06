@@ -13,6 +13,7 @@ import { formatCompactNumber, formatJoinedDate } from "@/lib/format";
 import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
 import { PostCard, type PostActionHandlers } from "./PostCard";
 import { RichText } from "./RichText";
+import { useI18n } from "@/lib/i18n/provider";
 
 export type ProfileTab = "posts" | "replies" | "media" | "likes";
 
@@ -39,6 +40,7 @@ export function ProfileView({
   onEditProfile: () => void;
   onOpenConnections: (handle: string, initial: "followers" | "following") => void;
 }) {
+  const { t, tc } = useI18n();
   const [hoverUnfollow, setHoverUnfollow] = useState(false);
 
   const isOwn = Boolean(currentUser && profile && currentUser.id === profile.id);
@@ -54,14 +56,14 @@ export function ProfileView({
           type="button"
           onClick={onBack}
           className="w-9 h-9 -ml-2 rounded-full flex items-center justify-center hover:bg-[var(--z-hover-strong)] transition cursor-pointer"
-          aria-label="Go back"
+          aria-label={t("Go back")}
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="min-w-0">
           <div className="flex items-center gap-1">
             <h1 className="text-[18px] font-bold leading-5 truncate">
-              {profile ? profile.displayName : "Profile"}
+              {profile ? profile.displayName : t("Profile")}
             </h1>
             {profile && <VerifiedBadge type={profile.verifiedType} />}
           </div>
@@ -80,9 +82,9 @@ export function ProfileView({
         </div>
       ) : !profile ? (
         <div className="p-12 text-center">
-          <p className="text-xl font-bold">This account doesn&apos;t exist</p>
+          <p className="text-xl font-bold">{t("This account doesn't exist")}</p>
           <p className="text-sm text-[var(--z-text-muted)] mt-1">
-            Try searching for another citizen in Galrton.
+            {t("Try searching for another citizen in Galrton.")}
           </p>
         </div>
       ) : (
@@ -143,7 +145,7 @@ export function ProfileView({
                     onClick={onEditProfile}
                     className="px-4 py-1.5 rounded-full border border-[var(--z-border)] hover:bg-[var(--z-hover-strong)] font-bold text-[14px] text-[var(--z-text)] transition cursor-pointer"
                   >
-                    Edit profile
+                    {t("Edit profile")}
                   </button>
                 ) : (
                   <>
@@ -171,9 +173,9 @@ export function ProfileView({
                     >
                       {profile.isFollowing
                         ? hoverUnfollow
-                          ? "Unfollow"
+                          ? t("Unfollow")
                           : "Following"
-                        : "Follow"}
+                        : t("Follow")}
                     </button>
                   </>
                 )}
@@ -194,7 +196,7 @@ export function ProfileView({
                 </span>
                 {profile.followsYou && !isOwn && (
                   <span className="px-1.5 py-0.5 rounded bg-[var(--z-surface-elevated)] text-[11px] font-medium text-[var(--z-text-muted)]">
-                    Follows you
+                    {t("Follows you")}
                   </span>
                 )}
               </div>
@@ -203,7 +205,7 @@ export function ProfileView({
             {/* Bio */}
             {profile.bio && (
               <RichText
-                text={profile.bio}
+                text={tc(profile.bio)}
                 onSelectTag={handlers.onSelectTag}
                 onSelectUser={handlers.onSelectUser}
                 className="mt-3 text-[15px] leading-[1.4] text-[var(--z-text)]"
@@ -215,7 +217,7 @@ export function ProfileView({
               {profile.location && (
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="w-4 h-4" />
-                  {profile.location}
+                  {tc(profile.location)}
                 </span>
               )}
               {profile.website && (
@@ -240,7 +242,7 @@ export function ProfileView({
                 <strong className="text-[var(--z-text)] font-bold">
                   {formatCompactNumber(profile.followingCount)}
                 </strong>{" "}
-                <span className="text-[var(--z-text-muted)]">Following</span>
+                <span className="text-[var(--z-text-muted)]">{t("Following")}</span>
               </button>
               <button
                 type="button"
@@ -261,10 +263,10 @@ export function ProfileView({
           <div className="flex border-b border-[var(--z-border)]">
             {(
               [
-                { id: "posts", label: "Posts" },
-                { id: "replies", label: "Replies" },
-                { id: "media", label: "Media" },
-                { id: "likes", label: "Likes" },
+                { id: "posts", label: t("Posts") },
+                { id: "replies", label: t("Replies") },
+                { id: "media", label: t("Media") },
+                { id: "likes", label: t("Likes") },
               ] as const
             ).map((t) => {
               const active = tab === t.id;
@@ -301,11 +303,11 @@ export function ProfileView({
             <div className="py-16 px-8 text-center">
               <p className="text-lg font-bold text-[var(--z-text)]">
                 {tab === "likes"
-                  ? "No likes yet"
+                  ? t("No likes yet")
                   : tab === "media"
-                    ? "No photos yet"
+                    ? t("No photos yet")
                     : tab === "replies"
-                      ? "No replies yet"
+                      ? t("No replies yet")
                       : `@${profile.handle} hasn't posted yet`}
               </p>
               <p className="text-sm text-[var(--z-text-muted)] mt-1">
@@ -325,7 +327,7 @@ export function ProfileView({
                   >
                     <img
                       src={p.mediaUrl!}
-                      alt={p.mediaAlt || "Media post"}
+                      alt={p.mediaAlt || t("Media post")}
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
                     />
                   </button>

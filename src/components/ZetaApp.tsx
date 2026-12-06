@@ -28,6 +28,7 @@ import {
   Bot,
   BadgeCheck,
   CircleEllipsis,
+  Languages,
 } from "lucide-react";
 import type {
   ActiveTab,
@@ -41,6 +42,8 @@ import type {
   VerifiedType,
 } from "@/lib/types";
 import { formatCompactNumber } from "@/lib/format";
+import { localePath, translate, type Locale } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/provider";
 import { UserAvatar, VerifiedBadge, ZetaLogo } from "./ZetaIcons";
 import { PostComposer } from "./PostComposer";
 import { PostCard, type PostActionHandlers } from "./PostCard";
@@ -91,6 +94,7 @@ export interface SwitchableAccount {
 }
 
 interface ZetaAppProps {
+  locale: Locale;
   initialUser: PublicUser | null;
   initialPosts: PostView[];
   initialTrends: TrendView[];
@@ -100,6 +104,7 @@ interface ZetaAppProps {
 }
 
 export function ZetaApp({
+  locale,
   initialUser,
   initialPosts,
   initialTrends,
@@ -107,6 +112,7 @@ export function ZetaApp({
   initialUnread,
   initialSwitchable,
 }: ZetaAppProps) {
+  const { t, tc } = useI18n();
   // Core session & world state
   const [currentUser, setCurrentUser] = useState<PublicUser | null>(initialUser);
   const [switchable, setSwitchable] =
@@ -924,7 +930,7 @@ export function ZetaApp({
           viewer: { ...p.viewer, reposted: data.reposted },
           counts: { ...p.counts, reposts: data.count },
         }));
-        showToast(data.reposted ? "Reposted to your followers" : "Removed repost");
+        showToast(data.reposted ? t("Reposted to your followers") : t("Removed repost"));
       }
     },
     [currentUser, requireAuth, patchPostEverywhere, showToast]
@@ -951,7 +957,7 @@ export function ZetaApp({
           setBookmarkPosts((prev) => prev.filter((p) => p.id !== postId));
         }
         showToast(
-          data.bookmarked ? "Added to your Bookmarks" : "Removed from Bookmarks"
+          data.bookmarked ? t("Added to your Bookmarks") : t("Removed from Bookmarks")
         );
       }
     },
@@ -999,7 +1005,7 @@ export function ZetaApp({
         }
       } else {
         const err = await res.json().catch(() => ({}));
-        showToast(err.error || "Could not delete post");
+        showToast(err.error || t("Could not delete post"));
       }
     },
     [currentUser, requireAuth, removePostEverywhere, showToast, activeTab, activePostId, goBack]
@@ -1019,7 +1025,7 @@ export function ZetaApp({
           void fetchProfile(currentUser.handle, profileTab);
         }
         showToast(
-          pinnedId === postId ? "Pinned to your profile" : "Unpinned from profile"
+          pinnedId === postId ? t("Pinned to your profile") : t("Unpinned from profile")
         );
       }
     },
@@ -1308,19 +1314,19 @@ export function ZetaApp({
     icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
     badge?: number;
   }[] = [
-    { id: "home", label: "Home", icon: Home },
-    { id: "explore", label: "Explore", icon: Search },
+    { id: "home", label: t("Home"), icon: Home },
+    { id: "explore", label: t("Explore"), icon: Search },
     {
       id: "notifications",
-      label: "Notifications",
+      label: t("Notifications"),
       icon: Bell,
       badge: unread.notifications,
     },
-    { id: "messages", label: "Messages", icon: Mail, badge: unread.messages },
-    { id: "zed", label: "Zed", icon: Bot },
-    { id: "bookmarks", label: "Bookmarks", icon: Bookmark },
-    { id: "prime", label: "Prime", icon: BadgeCheck },
-    { id: "profile", label: "Profile", icon: User },
+    { id: "messages", label: t("Messages"), icon: Mail, badge: unread.messages },
+    { id: "zed", label: t("Zed"), icon: Bot },
+    { id: "bookmarks", label: t("Bookmarks"), icon: Bookmark },
+    { id: "prime", label: t("Prime"), icon: BadgeCheck },
+    { id: "profile", label: t("Profile"), icon: User },
   ];
 
   const isMessagesLayout = activeTab === "messages";
@@ -1339,7 +1345,7 @@ export function ZetaApp({
               type="button"
               onClick={goBack}
               className="p-1 rounded hover:bg-[var(--z-hover-strong)] text-[var(--z-text-muted)] cursor-pointer"
-              aria-label="Browser back"
+              aria-label={t("Browser back")}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
             </button>
@@ -1347,7 +1353,7 @@ export function ZetaApp({
               type="button"
               disabled
               className="p-1 rounded text-[var(--z-text-muted)] opacity-40"
-              aria-label="Browser forward"
+              aria-label={t("Browser forward")}
             >
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -1355,7 +1361,7 @@ export function ZetaApp({
               type="button"
               onClick={() => void fetchFeed(homeMode)}
               className="p-1 rounded hover:bg-[var(--z-hover-strong)] text-[var(--z-text-muted)] cursor-pointer"
-              aria-label="Reload page"
+              aria-label={t("Reload page")}
             >
               <RefreshCw className="w-3 h-3" />
             </button>
@@ -1372,6 +1378,17 @@ export function ZetaApp({
               <BatteryCharging className="w-3.5 h-3.5" /> 84%
             </span>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              window.location.href = localePath(locale === "zh" ? "en" : "zh");
+            }}
+            title={t("Language")}
+            aria-label={t("Language")}
+            className="shrink-0 h-6 px-2 rounded-full border border-[var(--z-border)] text-[11px] font-semibold text-[var(--z-text-muted)] hover:bg-[var(--z-hover-strong)] hover:text-[var(--z-text)] transition cursor-pointer"
+          >
+            {locale === "zh" ? "English" : "中文"}
+          </button>
         </div>
       )}
 
@@ -1391,8 +1408,8 @@ export function ZetaApp({
               <button
                 type="button"
                 onClick={() => navigateTab("home")}
-                title="Zeta Home"
-                aria-label="Zeta Home"
+                title={t("Zeta Home")}
+                aria-label={t("Zeta Home")}
                 className="w-12 h-12 rounded-full hover:bg-[var(--z-hover-strong)] flex items-center justify-center transition cursor-pointer"
               >
                 <ZetaLogo className="w-7 h-7 text-[var(--z-text)]" accent />
@@ -1400,7 +1417,7 @@ export function ZetaApp({
             </div>
 
             {/* Primary Nav */}
-            <nav aria-label="Primary" className="flex flex-col items-center xl:items-stretch gap-0.5">
+            <nav aria-label={t("Primary")} className="flex flex-col items-center xl:items-stretch gap-0.5">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive =
@@ -1450,7 +1467,28 @@ export function ZetaApp({
                 <span className="flex items-center gap-4 px-3 xl:pr-6 h-12 rounded-full group-hover:bg-[var(--z-hover-strong)] transition whitespace-nowrap">
                   <CircleEllipsis className="w-[25px] h-[25px]" strokeWidth={1.85} />
                   <span className="hidden xl:inline text-[19px] leading-6 tracking-[-0.01em] font-normal">
-                    More
+                    {t("More")}
+                  </span>
+                </span>
+              </button>
+
+              {/* Language switch */}
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = localePath(locale === "zh" ? "en" : "zh");
+                }}
+                title={t("Language")}
+                aria-label={t("Language")}
+                className="group flex items-center xl:w-fit cursor-pointer"
+              >
+                <span className="flex items-center gap-4 px-3 xl:pr-6 h-12 rounded-full group-hover:bg-[var(--z-hover-strong)] transition whitespace-nowrap">
+                  <Languages className="w-[25px] h-[25px]" strokeWidth={1.85} />
+                  <span className="hidden xl:inline text-[19px] leading-6 tracking-[-0.01em] font-normal">
+                    {t("Language")}
+                    <span className="ml-2 text-[13px] text-[var(--z-text-muted)]">
+                      {locale === "zh" ? "English" : "中文"}
+                    </span>
                   </span>
                 </span>
               </button>
@@ -1469,11 +1507,11 @@ export function ZetaApp({
                       quotePost: null,
                     });
                 }}
-                aria-label="New post"
+                aria-label={t("New post")}
                 className="w-12 h-12 xl:w-full xl:h-[50px] rounded-full bg-[var(--z-accent)] hover:bg-[var(--z-accent-hover)] text-[var(--z-accent-text)] font-bold text-[16px] flex items-center justify-center transition shadow-sm cursor-pointer whitespace-nowrap"
               >
                 <Feather className="w-5 h-5 xl:hidden stroke-[2.3]" />
-                <span className="hidden xl:inline">Post</span>
+                <span className="hidden xl:inline">{t("Post")}</span>
               </button>
             </div>
           </div>
@@ -1495,7 +1533,7 @@ export function ZetaApp({
                   className="w-full px-3.5 py-2 text-left text-[13px] font-semibold hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                 >
                   <LogIn className="w-4 h-4 text-[var(--z-text-muted)]" />
-                  Add an existing account
+                  {t("Add an existing account")}
                 </button>
                 <button
                   type="button"
@@ -1506,7 +1544,7 @@ export function ZetaApp({
                   className="w-full px-3.5 py-2 text-left text-[13px] font-semibold hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4 text-[var(--z-text-muted)]" />
-                  Create new account
+                  {t("Create new account")}
                 </button>
                 {currentUser && (
                   <button
@@ -1526,7 +1564,7 @@ export function ZetaApp({
                 type="button"
                 onClick={() => setAccountMenuOpen((v) => !v)}
                 className="w-12 h-12 xl:w-full xl:h-auto xl:p-2.5 rounded-full hover:bg-[var(--z-hover-strong)] flex items-center justify-center xl:justify-between gap-2.5 transition cursor-pointer mx-auto"
-                aria-label="Account menu"
+                aria-label={t("Account menu")}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <UserAvatar
@@ -1556,7 +1594,7 @@ export function ZetaApp({
                 className="w-12 h-12 xl:w-full xl:h-11 rounded-full border border-[var(--z-border)] hover:bg-[var(--z-hover-strong)] flex items-center justify-center gap-2 font-bold text-sm transition cursor-pointer mx-auto"
               >
                 <LogIn className="w-4 h-4" />
-                <span className="hidden xl:inline">Sign in</span>
+                <span className="hidden xl:inline">{t("Sign in")}</span>
               </button>
             )}
           </div>
@@ -1596,13 +1634,25 @@ export function ZetaApp({
                 )}
               </button>
               <ZetaLogo className="w-6 h-6" accent />
-              <button
-                type="button"
-                onClick={() => setDirectorOpen(true)}
-                aria-label="Display settings"
-              >
-                <SlidersHorizontal className="w-5 h-5 text-[var(--z-text-muted)]" />
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.location.href = localePath(locale === "zh" ? "en" : "zh");
+                  }}
+                  aria-label={t("Language")}
+                  className="h-6 px-2 rounded-full border border-[var(--z-border)] text-[11px] font-semibold text-[var(--z-text-muted)] cursor-pointer"
+                >
+                  {locale === "zh" ? "English" : "中文"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDirectorOpen(true)}
+                  aria-label={t("Display settings")}
+                >
+                  <SlidersHorizontal className="w-5 h-5 text-[var(--z-text-muted)]" />
+                </button>
+              </div>
             </div>
           )}
 
@@ -1617,8 +1667,8 @@ export function ZetaApp({
               >
                 {(
                   [
-                    { id: "for-you", label: "For you" },
-                    { id: "following", label: "Following" },
+                    { id: "for-you", label: t("For you") },
+                    { id: "following", label: t("Following") },
                   ] as const
                 ).map((t) => {
                   const active = homeMode === t.id;
@@ -1672,7 +1722,7 @@ export function ZetaApp({
                   }}
                   className="w-full py-3 text-[15px] text-[var(--z-accent)] hover:bg-[var(--z-hover)] border-b border-[var(--z-border)] transition cursor-pointer"
                 >
-                  Show {pendingPosts.length} {pendingPosts.length === 1 ? "post" : "posts"}
+                  {t("Show {count} new posts", { count: pendingPosts.length })}
                 </button>
               )}
 
@@ -1686,14 +1736,14 @@ export function ZetaApp({
                   <p className="text-xl font-extrabold">
                     {homeMode === "following"
                       ? currentUser
-                        ? "Your Following feed is quiet"
-                        : "Sign in to see who you follow"
-                      : "No posts yet"}
+                        ? t("Your Following feed is quiet")
+                        : t("Sign in to see who you follow")
+                      : t("No posts yet")}
                   </p>
                   <p className="text-sm text-[var(--z-text-muted)] mt-1.5 max-w-xs mx-auto">
                     {homeMode === "following"
-                      ? "Follow Galrton citizens from Explore or Who to follow to see their latest updates here."
-                      : "Be the first to publish a signal on Zeta."}
+                      ? t("Follow Galrton citizens from Explore or Who to follow to see their latest updates here.")
+                      : t("Be the first to publish a signal on Zeta.")}
                   </p>
                   <button
                     type="button"
@@ -1702,7 +1752,7 @@ export function ZetaApp({
                     }
                     className="mt-4 px-5 py-2 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-sm cursor-pointer"
                   >
-                    {currentUser ? "Browse Directory" : "Sign in"}
+                    {currentUser ? t("Browse Directory") : "Sign in"}
                   </button>
                 </div>
               ) : (
@@ -1718,7 +1768,7 @@ export function ZetaApp({
                     />
                   ))}
                   <div className="py-10 px-6 text-center text-xs text-[var(--z-text-muted)] flex flex-col items-center gap-2">
-                    <span>You&apos;re all caught up on Galrton.</span>
+                    <span>{t("You're all caught up on Galrton.")}</span>
                     
                   </div>
                 </div>
@@ -1842,7 +1892,7 @@ export function ZetaApp({
                 style={{ backgroundColor: "var(--z-bg-translucent)" }}
               >
                 <h1 className="text-[19px] font-bold leading-5 tracking-tight">
-                  Bookmarks
+                  {t("Bookmarks")}
                 </h1>
                 {currentUser && (
                   <span className="text-[12px] text-[var(--z-text-muted)]">
@@ -1853,16 +1903,16 @@ export function ZetaApp({
 
               {!currentUser ? (
                 <div className="py-16 px-8 text-center">
-                  <p className="text-xl font-bold">Save posts for later</p>
+                  <p className="text-xl font-bold">{t("Save posts for later")}</p>
                   <p className="text-sm text-[var(--z-text-muted)] mt-1">
-                    Sign in to bookmark posts, leads, and schematics.
+                    {t("Sign in to bookmark posts, leads, and schematics.")}
                   </p>
                   <button
                     type="button"
                     onClick={requireAuth}
                     className="mt-4 px-5 py-2 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] font-bold text-sm cursor-pointer"
                   >
-                    Sign in
+                    {t("Sign in")}
                   </button>
                 </div>
               ) : bookmarksLoading ? (
@@ -1872,11 +1922,10 @@ export function ZetaApp({
               ) : bookmarkPosts.length === 0 ? (
                 <div className="py-16 px-8 text-center">
                   <p className="text-2xl font-extrabold">
-                    Save posts for later
+                    {t("Save posts for later")}
                   </p>
                   <p className="text-sm text-[var(--z-text-muted)] mt-1.5 max-w-xs mx-auto">
-                    Tap the bookmark icon on any post to save clues, threads, or
-                    photos right here.
+                    {t("Tap the bookmark icon on any post to save clues, threads, or photos right here.")}
                   </p>
                 </div>
               ) : (
@@ -1908,8 +1957,8 @@ export function ZetaApp({
                   setCurrentUser(data.user);
                   showToast(
                     data.user.verifiedType === "teal"
-                      ? "Welcome to Prime. Your checkmark is live."
-                      : "Subscription cancelled"
+                      ? t("Welcome to Prime. Your checkmark is live.")
+                      : t("Subscription cancelled")
                   );
                   void fetchFeed(homeMode);
                 }
@@ -1985,7 +2034,7 @@ export function ZetaApp({
                         setRailSearch(v);
                         if (!v.trim()) setRailResults(null);
                       }}
-                      placeholder="Search Zeta"
+                      placeholder={t("Search Zeta")}
                       className="w-full h-[42px] pl-11 pr-9 rounded-full bg-[var(--z-surface)] border border-transparent focus:border-[var(--z-accent)] focus:bg-[var(--z-bg)] text-[14px] text-[var(--z-text)] placeholder:text-[var(--z-text-muted)] outline-none transition"
                     />
                     {railSearch && (
@@ -2051,7 +2100,7 @@ export function ZetaApp({
                         railResults.users.length === 0 &&
                         railResults.posts.length === 0 && (
                           <div className="px-4 py-4 text-xs text-[var(--z-text-muted)] text-center">
-                            Press Enter to search Galrton
+                            {t("Press Enter to search Galrton")}
                           </div>
                         )}
                     </div>
@@ -2063,7 +2112,7 @@ export function ZetaApp({
               {activeTab !== "explore" && (
                 <section className="rounded-2xl border border-[var(--z-border)] bg-[var(--z-surface)] overflow-hidden">
                   <h2 className="px-4 pt-3 pb-2 text-[19px] font-extrabold tracking-tight">
-                    What&apos;s happening
+                    {t("What's happening")}
                   </h2>
                   <div>
                     {trends.slice(0, 5).map((t) => (
@@ -2074,14 +2123,15 @@ export function ZetaApp({
                         className="w-full px-4 py-2.5 text-left hover:bg-[var(--z-hover)] transition block cursor-pointer"
                       >
                         <div className="text-[12px] text-[var(--z-text-muted)]">
-                          {t.category}
+                          {tc(t.category)}
                         </div>
                         <div className="text-[15px] font-bold text-[var(--z-text)] leading-5 mt-0.5">
                           {t.tag}
                         </div>
                         <div className="text-[12px] text-[var(--z-text-muted)] mt-0.5 tabular-nums">
-                          {formatCompactNumber(t.postCount)}{" "}
-                          {t.postCount === 1 ? "post" : "posts"}
+                          {translate(locale, "{count} posts", {
+                            count: formatCompactNumber(t.postCount),
+                          })}
                         </div>
                       </button>
                     ))}
@@ -2091,7 +2141,7 @@ export function ZetaApp({
                     onClick={() => navigateTab("explore")}
                     className="w-full px-4 py-3 text-left text-[14px] text-[var(--z-accent)] hover:bg-[var(--z-hover)] transition cursor-pointer"
                   >
-                    Show more
+                    {t("Show more")}
                   </button>
                 </section>
               )}
@@ -2101,7 +2151,7 @@ export function ZetaApp({
               {/* Who to follow Card */}
               <section className="rounded-2xl border border-[var(--z-border)] bg-[var(--z-surface)] overflow-hidden">
                 <h2 className="px-4 pt-3 pb-2 text-[19px] font-extrabold tracking-tight">
-                  Who to follow
+                  {t("Who to follow")}
                 </h2>
                 <div>
                   {suggestions.slice(0, 3).map((u) => (
@@ -2141,7 +2191,7 @@ export function ZetaApp({
                             : "bg-[var(--z-inverse-bg)] text-[var(--z-inverse-text)] hover:opacity-90"
                         }`}
                       >
-                        {u.isFollowing ? "Following" : "Follow"}
+                        {u.isFollowing ? t("Following") : t("Follow")}
                       </button>
                     </div>
                   ))}
@@ -2151,7 +2201,7 @@ export function ZetaApp({
                   onClick={() => navigateTab("explore")}
                   className="w-full px-4 py-3 text-left text-[14px] text-[var(--z-accent)] hover:bg-[var(--z-hover)] transition cursor-pointer"
                 >
-                  Show more
+                  {t("Show more")}
                 </button>
               </section>
 
@@ -2162,19 +2212,19 @@ export function ZetaApp({
                   onClick={() => setDirectorOpen(true)}
                   className="hover:underline cursor-pointer"
                 >
-                  Display
+                  {t("Display")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setDirectorOpen(true)}
                   className="hover:underline cursor-pointer"
                 >
-                  Settings
+                  {t("Settings")}
                 </button>
-                <span>Terms of Service</span>
-                <span>Privacy</span>
+                <span>{t("Terms of Service")}</span>
+                <span>{t("Privacy")}</span>
                 <span className="font-mono text-[11px]">
-                  © 2026 Zeta Corp.
+                  {t("© 2026 Zeta Corp.")}
                 </span>
               </footer>
             </div>
@@ -2190,7 +2240,7 @@ export function ZetaApp({
             if (!currentUser) requireAuth();
             else setComposeModal({ open: true, replyTo: null, quotePost: null });
           }}
-          aria-label="New post"
+          aria-label={t("New post")}
           className="sm:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-[var(--z-accent)] text-[var(--z-accent-text)] shadow-lg flex items-center justify-center cursor-pointer"
         >
           <Feather className="w-6 h-6 stroke-[2.3]" />
@@ -2199,7 +2249,7 @@ export function ZetaApp({
 
       {/* MOBILE BOTTOM NAV BAR */}
       <nav
-        aria-label="Mobile navigation"
+        aria-label={t("Mobile navigation")}
         className="sm:hidden fixed bottom-0 inset-x-0 z-30 h-14 bg-[var(--z-bg)] border-t border-[var(--z-border)] flex items-center justify-around"
       >
         {(
@@ -2239,7 +2289,7 @@ export function ZetaApp({
                 Don&apos;t miss what&apos;s happening in Galrton
               </p>
               <p className="text-[13px] opacity-85">
-                People on Zeta are the first to know.
+                {t("People on Zeta are the first to know.")}
               </p>
             </div>
             <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
@@ -2248,14 +2298,14 @@ export function ZetaApp({
                 onClick={() => setAuthModal({ open: true, mode: "login" })}
                 className="flex-1 sm:flex-initial px-5 py-1.5 rounded-full border border-black/25 font-bold text-sm hover:bg-black/10 transition cursor-pointer"
               >
-                Log in
+                {t("Log in")}
               </button>
               <button
                 type="button"
                 onClick={() => setAuthModal({ open: true, mode: "register" })}
                 className="flex-1 sm:flex-initial px-5 py-1.5 rounded-full bg-black text-white font-bold text-sm hover:bg-zinc-900 transition cursor-pointer"
               >
-                Sign up
+                {t("Sign up")}
               </button>
             </div>
           </div>
@@ -2285,17 +2335,17 @@ export function ZetaApp({
                     quotePost: null,
                   })
                 }
-                aria-label="Close composer"
+                aria-label={t("Close composer")}
                 className="w-9 h-9 rounded-full hover:bg-[var(--z-hover-strong)] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
               <span className="text-xs font-mono text-[var(--z-text-muted)] pr-2">
                 {composeModal.replyTo
-                  ? "Reply"
+                  ? t("Reply")
                   : composeModal.quotePost
-                    ? "Quote post"
-                    : "Ctrl+Enter to send"}
+                    ? t("Quote post")
+                    : t("Ctrl+Enter to send")}
               </span>
             </div>
 
@@ -2326,7 +2376,7 @@ export function ZetaApp({
                     </span>
                   </div>
                   <p className="mt-1 text-[14px] text-[var(--z-text)] whitespace-pre-wrap line-clamp-5">
-                    {composeModal.replyTo.content}
+                    {tc(composeModal.replyTo.content)}
                   </p>
                 </div>
               </div>
@@ -2339,12 +2389,12 @@ export function ZetaApp({
               quotedPost={composeModal.quotePost}
               placeholder={
                 composeModal.replyTo
-                  ? "Post your reply"
+                  ? t("Post your reply")
                   : composeModal.quotePost
-                    ? "Add a comment..."
-                    : "What's happening in Galrton?"
+                    ? t("Add a comment...")
+                    : t("What's happening in Galrton?")
               }
-              submitLabel={composeModal.replyTo ? "Reply" : "Post"}
+              submitLabel={composeModal.replyTo ? t("Reply") : t("Post")}
               autoFocus
               onCreated={(created) => {
                 handlePostCreated(created);

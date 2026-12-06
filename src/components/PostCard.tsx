@@ -31,6 +31,7 @@ import {
 } from "@/lib/format";
 import { UserAvatar, VerifiedBadge } from "./ZetaIcons";
 import { RichText } from "./RichText";
+import { useI18n } from "@/lib/i18n/provider";
 
 export interface PostActionHandlers {
   onOpenPost: (postId: number) => void;
@@ -68,6 +69,7 @@ export function PostCard({
   connectDown?: boolean;
   showReplyingTo?: boolean;
 }) {
+  const { t, tc } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [repostMenuOpen, setRepostMenuOpen] = useState(false);
   const [likePop, setLikePop] = useState(false);
@@ -107,7 +109,7 @@ export function PostCard({
       {post.isPinned && (
         <div className="flex items-center gap-2.5 pl-7 pb-1 text-[12px] font-bold text-[var(--z-text-muted)]">
           <Pin className="w-3.5 h-3.5" />
-          <span>Pinned</span>
+          <span>{t("Pinned")}</span>
         </div>
       )}
       {!post.isPinned && post.repostedBy && (
@@ -122,7 +124,7 @@ export function PostCard({
             className="hover:underline cursor-pointer"
           >
             {post.repostedBy.handle === currentUser?.handle
-              ? "You reposted"
+              ? t("You reposted")
               : `${post.repostedBy.displayName} reposted`}
           </button>
         </div>
@@ -205,14 +207,14 @@ export function PostCard({
                   onClick={() => handlers.onFollowToggle(post.author.handle)}
                   className="px-3 py-1 rounded-full bg-[var(--z-inverse-bg)] text-[var(--z-inverse-text)] hover:opacity-90 text-[12px] font-bold transition cursor-pointer"
                 >
-                  Follow
+                  {t("Follow")}
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
                 className="w-8 h-8 -mr-2 -my-1 rounded-full flex items-center justify-center text-[var(--z-text-muted)] hover:text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] transition cursor-pointer"
-                aria-label="More post options"
+                aria-label={t("More post options")}
               >
                 <MoreHorizontal className="w-[18px] h-[18px]" />
               </button>
@@ -234,8 +236,8 @@ export function PostCard({
                       >
                         <Pin className="w-4 h-4 text-[var(--z-text-muted)]" />
                         {currentUser?.pinnedPostId === post.id
-                          ? "Unpin from profile"
-                          : "Pin to profile"}
+                          ? t("Unpin from profile")
+                          : t("Pin to profile")}
                       </button>
                       <button
                         type="button"
@@ -246,7 +248,7 @@ export function PostCard({
                         className="w-full px-3.5 py-2.5 text-left text-[14px] font-medium text-[var(--z-danger)] hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
-                        Delete post
+                        {t("Delete post")}
                       </button>
                     </>
                   )}
@@ -292,7 +294,7 @@ export function PostCard({
                         className="w-full px-3.5 py-2.5 text-left text-[14px] font-medium text-[var(--z-text)] hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                       >
                         <EyeOff className="w-4 h-4 text-[var(--z-text-muted)]" />
-                        Not interested in this post
+                        {t("Not interested in this post")}
                       </button>
                       <button
                         type="button"
@@ -314,7 +316,7 @@ export function PostCard({
                         className="w-full px-3.5 py-2.5 text-left text-[14px] font-medium text-[var(--z-text)] hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                       >
                         <Flag className="w-4 h-4 text-[var(--z-text-muted)]" />
-                        Report post
+                        {t("Report post")}
                       </button>
                     </>
                   )}
@@ -327,7 +329,7 @@ export function PostCard({
                     className="w-full px-3.5 py-2.5 text-left text-[14px] font-medium text-[var(--z-text)] hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                   >
                     <Link2 className="w-4 h-4 text-[var(--z-text-muted)]" />
-                    Copy link to post
+                    {t("Copy link to post")}
                   </button>
                 </div>
               )}
@@ -354,7 +356,7 @@ export function PostCard({
           {/* Post body */}
           {post.content && (
             <RichText
-              text={post.content}
+              text={tc(post.content)}
               onSelectTag={handlers.onSelectTag}
               onSelectUser={handlers.onSelectUser}
               className="mt-1 text-[15px] leading-[1.42] text-[var(--z-text)]"
@@ -389,7 +391,7 @@ export function PostCard({
                     }}
                     className="absolute bottom-2.5 left-2.5 px-1.5 py-0.5 rounded bg-black/75 text-white text-[11px] font-bold tracking-wider backdrop-blur-sm hover:bg-black cursor-pointer"
                   >
-                    ALT
+                    {t("ALT")}
                   </button>
                   {showAlt && (
                     <div
@@ -397,9 +399,9 @@ export function PostCard({
                       className="absolute inset-x-0 bottom-0 bg-black/90 text-white text-xs p-3 pr-10 backdrop-blur-sm border-t border-white/15"
                     >
                       <p className="font-semibold text-[11px] text-[var(--z-accent)] mb-0.5">
-                        Image description
+                        {t("Image description")}
                       </p>
-                      <p className="leading-snug">{post.mediaAlt}</p>
+                      <p className="leading-snug">{tc(post.mediaAlt)}</p>
                       <button
                         type="button"
                         onClick={() => setShowAlt(false)}
@@ -435,7 +437,7 @@ export function PostCard({
                       onClick={() => handlers.onVote(post.id, opt.id)}
                       className="w-full py-2 px-4 rounded-full border border-[var(--z-accent)] text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] font-semibold text-[14px] transition cursor-pointer text-center"
                     >
-                      {opt.label}
+                      {tc(opt.label)}
                     </button>
                   );
                 }
@@ -462,7 +464,7 @@ export function PostCard({
                         isWinner ? "font-bold text-[var(--z-text)]" : "text-[var(--z-text)]"
                       }`}
                     >
-                      {opt.label}
+                      {tc(opt.label)}
                       {isSelected && (
                         <Check className="w-3.5 h-3.5 text-[var(--z-accent)] stroke-[2.8]" />
                       )}
@@ -482,7 +484,7 @@ export function PostCard({
               <div className="text-[13px] text-[var(--z-text-muted)] pt-0.5 tabular-nums">
                 {formatCompactNumber(post.poll.totalVotes)}{" "}
                 {post.poll.totalVotes === 1 ? "vote" : "votes"} ·{" "}
-                {post.poll.isEnded ? "Final results" : "Open poll"}
+                {post.poll.isEnded ? t("Final results") : t("Open poll")}
               </div>
             </div>
           )}
@@ -519,26 +521,26 @@ export function PostCard({
                   </span>
                 </div>
                 <p className="mt-1 text-[14px] leading-snug text-[var(--z-text)] line-clamp-4 whitespace-pre-wrap">
-                  {post.quotedPost.content}
+                  {tc(post.quotedPost.content)}
                 </p>
               </div>
               {post.quotedPost.mediaUrl && (
                 <img
                   src={post.quotedPost.mediaUrl}
-                  alt={post.quotedPost.mediaAlt || "Quoted image"}
+                  alt={post.quotedPost.mediaAlt || t("Quoted image")}
                   className="w-full max-h-[210px] object-cover border-t border-[var(--z-border)] block"
                 />
               )}
             </div>
           )}
 
-          {post.contextNote && <ContextNote text={post.contextNote} />}
+          {post.contextNote && <ContextNote text={tc(post.contextNote)} />}
 
           {/* Promoted label */}
           {post.isPromoted && (
             <div className="mt-1.5 inline-flex items-center gap-1 text-[12px] text-[var(--z-text-muted)]">
               <Sparkles className="w-3 h-3" />
-              <span>Promoted</span>
+              <span>{t("Promoted")}</span>
             </div>
           )}
 
@@ -551,7 +553,7 @@ export function PostCard({
             <button
               type="button"
               onClick={() => handlers.onReply(post)}
-              title="Reply"
+              title={t("Reply")}
               aria-label={`Reply (${post.counts.replies})`}
               className="group inline-flex items-center gap-1 hover:text-[var(--z-accent)] transition cursor-pointer"
             >
@@ -570,7 +572,7 @@ export function PostCard({
               <button
                 type="button"
                 onClick={() => setRepostMenuOpen((v) => !v)}
-                title="Repost"
+                title={t("Repost")}
                 aria-label={`Repost (${post.counts.reposts})`}
                 className={`group inline-flex items-center gap-1 transition cursor-pointer ${
                   post.viewer.reposted
@@ -608,7 +610,7 @@ export function PostCard({
                     className="w-full px-3.5 py-2 text-left text-[14px] font-semibold text-[var(--z-text)] hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                   >
                     <Repeat2 className="w-4 h-4 text-[var(--z-repost)]" />
-                    {post.viewer.reposted ? "Undo repost" : "Repost"}
+                    {post.viewer.reposted ? t("Undo repost") : "Repost"}
                   </button>
                   <button
                     type="button"
@@ -619,7 +621,7 @@ export function PostCard({
                     className="w-full px-3.5 py-2 text-left text-[14px] font-semibold text-[var(--z-text)] hover:bg-[var(--z-hover)] flex items-center gap-2.5 cursor-pointer"
                   >
                     <Quote className="w-4 h-4 text-[var(--z-accent)]" />
-                    Quote
+                    {t("Quote")}
                   </button>
                 </div>
               )}
@@ -633,7 +635,7 @@ export function PostCard({
                 setTimeout(() => setLikePop(false), 260);
                 handlers.onLike(post.id);
               }}
-              title="Like"
+              title={t("Like")}
               aria-label={`Like (${post.counts.likes})`}
               className={`group inline-flex items-center gap-1 transition cursor-pointer ${
                 post.viewer.liked
@@ -676,8 +678,8 @@ export function PostCard({
               <button
                 type="button"
                 onClick={() => handlers.onBookmark(post.id)}
-                title={post.viewer.bookmarked ? "Remove bookmark" : "Bookmark"}
-                aria-label="Bookmark"
+                title={post.viewer.bookmarked ? t("Remove bookmark") : "Bookmark"}
+                aria-label={t("Bookmark")}
                 className={`w-8 h-8 rounded-full flex items-center justify-center transition cursor-pointer ${
                   post.viewer.bookmarked
                     ? "text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)]"
@@ -693,8 +695,8 @@ export function PostCard({
               <button
                 type="button"
                 onClick={() => handlers.onShare(post)}
-                title="Share"
-                aria-label="Share post"
+                title={t("Share")}
+                aria-label={t("Share post")}
                 className="w-8 h-8 rounded-full flex items-center justify-center hover:text-[var(--z-accent)] hover:bg-[var(--z-accent-soft)] transition cursor-pointer"
               >
                 <Share className="w-[16px] h-[16px]" />
@@ -708,6 +710,7 @@ export function PostCard({
 }
 
 export function ContextNote({ text }: { text: string }) {
+  const { t } = useI18n();
   const [rated, setRated] = useState<null | "yes" | "no">(null);
   return (
     <div
@@ -716,28 +719,28 @@ export function ContextNote({ text }: { text: string }) {
     >
       <div className="px-3 py-2 bg-[var(--z-surface)] flex items-center gap-2 text-[13px] font-bold text-[var(--z-text)]">
         <Users className="w-4 h-4 text-[var(--z-accent)]" />
-        Readers added context
+        {t("Readers added context")}
       </div>
       <p className="px-3 pt-2 text-[14px] leading-snug text-[var(--z-text)]">{text}</p>
       <div className="px-3 py-2 flex items-center gap-2 text-[12px] text-[var(--z-text-muted)]">
         {rated ? (
-          <span>Thanks. Your rating helps keep Galrton slightly more honest.</span>
+          <span>{t("Thanks. Your rating helps keep Galrton slightly more honest.")}</span>
         ) : (
           <>
-            <span>Do you find this helpful?</span>
+            <span>{t("Do you find this helpful?")}</span>
             <button
               type="button"
               onClick={() => setRated("yes")}
               className="px-2.5 py-0.5 rounded-full border border-[var(--z-border)] hover:bg-[var(--z-hover-strong)] font-semibold text-[var(--z-text)] cursor-pointer"
             >
-              Yes
+              {t("Yes")}
             </button>
             <button
               type="button"
               onClick={() => setRated("no")}
               className="px-2.5 py-0.5 rounded-full border border-[var(--z-border)] hover:bg-[var(--z-hover-strong)] font-semibold text-[var(--z-text)] cursor-pointer"
             >
-              No
+              {t("No")}
             </button>
           </>
         )}
